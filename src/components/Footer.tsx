@@ -4,21 +4,21 @@ import TechCanvixLogo from "./TechCanvixLogo";
 
 export default function Footer() {
   return (
-    <footer className="border-t border-white/[0.08] bg-[#03050c] pt-16 pb-12">
+    <footer className="border-t border-slate-200 dark:border-white/[0.08] bg-slate-100 dark:bg-[#03050c] pt-16 pb-12 transition-colors duration-300">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-12 pb-12 border-b border-white/[0.06]">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-12 pb-12 border-b border-slate-200 dark:border-white/[0.06]">
           {/* Col 1: Brand Info */}
           <div className="md:col-span-5">
             <a href="#" className="group inline-flex items-center gap-3">
               <TechCanvixLogo size={40} />
-              <span className="text-xl font-bold tracking-tight text-white">
+              <span className="text-xl font-bold tracking-tight text-slate-900 dark:text-white">
                 Tech{" "}
-                <span className="bg-gradient-to-r from-cyan-400 to-indigo-400 bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-cyan-600 to-indigo-600 dark:from-cyan-400 dark:to-indigo-400 bg-clip-text text-transparent">
                   Canvix
                 </span>
               </span>
             </a>
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-400">
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-600 dark:text-slate-400">
               Accelerating startups and enterprises with rapid No-Code MVPs,
               Application Modernization, scalable custom software, and B2B
               demand generation engines.
@@ -28,7 +28,7 @@ export default function Footer() {
                 href="https://web.facebook.com/techcanvix"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-lg border border-blue-500/30 bg-blue-500/10 px-3.5 py-2 text-xs font-semibold text-blue-300 transition-colors hover:border-blue-400 hover:text-white"
+                className="inline-flex items-center gap-2 rounded-lg border border-blue-500/30 bg-blue-500/10 px-3.5 py-2 text-xs font-semibold text-blue-700 dark:text-blue-300 transition-colors hover:border-blue-500 hover:text-blue-900 dark:hover:text-white"
               >
                 <svg
                   className="h-3.5 w-3.5 fill-current"
@@ -43,7 +43,7 @@ export default function Footer() {
 
               <a
                 href="mailto:techcanvix@gmail.com"
-                className="inline-flex items-center gap-2 rounded-lg border border-cyan-500/30 bg-cyan-500/10 px-3.5 py-2 text-xs font-semibold text-cyan-300 transition-colors hover:border-cyan-400 hover:text-white"
+                className="inline-flex items-center gap-2 rounded-lg border border-cyan-500/30 bg-cyan-500/10 px-3.5 py-2 text-xs font-semibold text-cyan-700 dark:text-cyan-300 transition-colors hover:border-cyan-500 hover:text-cyan-900 dark:hover:text-white"
               >
                 <Mail className="h-3.5 w-3.5" />
                 <span>techcanvix@gmail.com</span>
@@ -53,14 +53,14 @@ export default function Footer() {
 
           {/* Col 2: Navigation */}
           <div className="md:col-span-3">
-            <h4 className="text-xs font-semibold uppercase tracking-widest text-white">
+            <h4 className="text-xs font-semibold uppercase tracking-widest text-slate-900 dark:text-white">
               Navigation
             </h4>
-            <ul className="mt-4 space-y-2.5 text-sm text-slate-400">
+            <ul className="mt-4 space-y-2.5 text-sm text-slate-600 dark:text-slate-400">
               <li>
                 <a
                   href="#services"
-                  className="hover:text-cyan-400 transition-colors"
+                  className="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors"
                 >
                   Services
                 </a>
@@ -68,7 +68,7 @@ export default function Footer() {
               <li>
                 <a
                   href="#solutions"
-                  className="hover:text-cyan-400 transition-colors"
+                  className="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors"
                 >
                   Startup & Enterprise Tracks
                 </a>
@@ -76,7 +76,7 @@ export default function Footer() {
               <li>
                 <a
                   href="#architecture"
-                  className="hover:text-cyan-400 transition-colors"
+                  className="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors"
                 >
                   Engineering Process
                 </a>
@@ -84,7 +84,7 @@ export default function Footer() {
               <li>
                 <a
                   href="#about"
-                  className="hover:text-cyan-400 transition-colors"
+                  className="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors"
                 >
                   About Tech Canvix
                 </a>
@@ -92,7 +92,7 @@ export default function Footer() {
               <li>
                 <a
                   href="#consultation"
-                  className="hover:text-cyan-400 transition-colors"
+                  className="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors"
                 >
                   Book a Consultation
                 </a>
@@ -102,21 +102,21 @@ export default function Footer() {
 
           {/* Col 3: Direct Contact */}
           <div className="md:col-span-4">
-            <h4 className="text-xs font-semibold uppercase tracking-widest text-white">
+            <h4 className="text-xs font-semibold uppercase tracking-widest text-slate-900 dark:text-white">
               Reach Out Directly
             </h4>
-            <div className="mt-4 space-y-3 text-sm text-slate-400">
+            <div className="mt-4 space-y-3 text-sm text-slate-600 dark:text-slate-400">
               <p className="flex items-center gap-2.5">
-                <Mail className="h-4 w-4 text-cyan-400 shrink-0" />
+                <Mail className="h-4 w-4 text-cyan-600 dark:text-cyan-400 shrink-0" />
                 <a
                   href="mailto:techcanvix@gmail.com"
-                  className="text-slate-200 hover:text-cyan-300 transition-colors font-medium"
+                  className="text-slate-900 dark:text-slate-200 hover:text-cyan-600 dark:hover:text-cyan-300 transition-colors font-medium"
                 >
                   techcanvix@gmail.com
                 </a>
               </p>
               <p className="flex items-center gap-2.5">
-                <MapPin className="h-4 w-4 text-indigo-400 shrink-0" />
+                <MapPin className="h-4 w-4 text-indigo-600 dark:text-indigo-400 shrink-0" />
                 <span>Mirpur, Dhaka, Bangladesh (Global Delivery)</span>
               </p>
               <p className="text-xs text-slate-500 pt-1">
@@ -135,14 +135,14 @@ export default function Footer() {
               href="https://web.facebook.com/techcanvix"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-slate-300 transition-colors"
+              className="hover:text-slate-800 dark:hover:text-slate-300 transition-colors"
             >
               facebook.com/techcanvix
             </a>
             <span>•</span>
             <a
               href="mailto:techcanvix@gmail.com"
-              className="hover:text-slate-300 transition-colors"
+              className="hover:text-slate-800 dark:hover:text-slate-300 transition-colors"
             >
               techcanvix@gmail.com
             </a>

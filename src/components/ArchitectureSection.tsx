@@ -38,20 +38,20 @@ export default function ArchitectureSection() {
   return (
     <section
       id="architecture"
-      className="relative py-24 sm:py-32 border-t border-white/[0.06] bg-slate-950/40"
+      className="relative py-24 sm:py-32 border-t border-slate-200 dark:border-white/[0.06] bg-slate-100/70 dark:bg-slate-950/40 transition-colors duration-300"
     >
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <div className="mx-auto max-w-3xl text-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/25 bg-cyan-500/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-widest text-cyan-300">
+          <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-widest text-cyan-700 dark:text-cyan-300">
             How We Deliver
           </div>
-          <h2 className="mt-4 text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
+          <h2 className="mt-4 text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-4xl lg:text-5xl">
             From Blueprint to{" "}
-            <span className="bg-gradient-to-r from-cyan-300 via-sky-400 to-indigo-400 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-cyan-600 via-sky-600 to-indigo-600 dark:from-cyan-300 dark:via-sky-400 dark:to-indigo-400 bg-clip-text text-transparent">
               Market Dominance
             </span>
           </h2>
-          <p className="mt-4 text-base sm:text-lg text-slate-400">
+          <p className="mt-4 text-base sm:text-lg text-slate-600 dark:text-slate-400">
             A transparent, metrics-driven engineering workflow that bridges
             software development and B2B revenue growth.
           </p>
@@ -63,20 +63,20 @@ export default function ArchitectureSection() {
             return (
               <div
                 key={item.step}
-                className="group relative rounded-2xl border border-slate-800/80 bg-slate-900/40 p-7 backdrop-blur-lg transition-all duration-300 hover:border-cyan-400/60 hover:bg-slate-900/70 hover:shadow-[0_0_30px_rgba(34,211,238,0.2)]"
+                className="group relative rounded-2xl border border-slate-200/90 dark:border-slate-800/80 bg-white dark:bg-slate-900/40 p-7 backdrop-blur-lg transition-all duration-300 hover:border-cyan-500/70 dark:hover:border-cyan-400/60 hover:bg-white dark:hover:bg-slate-900/70 hover:shadow-[0_0_30px_rgba(6,182,212,0.2)]"
               >
                 <div className="flex items-center justify-between">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-cyan-500/25 bg-cyan-500/10 text-cyan-400 transition-colors group-hover:border-cyan-400 group-hover:bg-cyan-500/20">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-cyan-500/25 bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 transition-colors group-hover:border-cyan-500 dark:group-hover:border-cyan-400 group-hover:bg-cyan-500/20">
                     <Icon className="h-5 w-5" />
                   </div>
-                  <span className="font-mono text-2xl font-bold text-slate-700 transition-colors group-hover:text-cyan-400/70">
+                  <span className="font-mono text-2xl font-bold text-slate-300 dark:text-slate-700 transition-colors group-hover:text-cyan-600 dark:group-hover:text-cyan-400/70">
                     {item.step}
                   </span>
                 </div>
-                <h3 className="mt-6 text-lg font-bold text-white group-hover:text-cyan-200 transition-colors">
+                <h3 className="mt-6 text-lg font-bold text-slate-900 dark:text-white group-hover:text-cyan-700 dark:group-hover:text-cyan-200 transition-colors">
                   {item.title}
                 </h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-slate-400">
+                <p className="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
                   {item.description}
                 </p>
               </div>
@@ -87,4 +87,3 @@ export default function ArchitectureSection() {
     </section>
   );
 }
-

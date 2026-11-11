@@ -19,7 +19,6 @@ interface ServiceItem {
   description: string;
   tags: string[];
   icon: React.ComponentType<{ className?: string }>;
-  accentColor: string;
 }
 
 const SERVICES: ServiceItem[] = [
@@ -32,7 +31,6 @@ const SERVICES: ServiceItem[] = [
       "Transform monolithic, aging legacy systems into resilient cloud-native architectures and modern frameworks with zero business disruption.",
     tags: ["Cloud Migration", "Microservices", "Legacy Refactoring"],
     icon: RefreshCw,
-    accentColor: "from-cyan-400 to-sky-500",
   },
   {
     id: "rapid-mvp-development",
@@ -43,7 +41,6 @@ const SERVICES: ServiceItem[] = [
       "Validate ideas and capture market share fast. We engineer investor-ready products in weeks using modern low-code, no-code, and hybrid stacks.",
     tags: ["Low-Code / No-Code", "Rapid Prototyping", "Startup Launch"],
     icon: Rocket,
-    accentColor: "from-sky-400 to-indigo-500",
   },
   {
     id: "web-mobile-desktop-development",
@@ -54,7 +51,6 @@ const SERVICES: ServiceItem[] = [
       "High-performance, responsive web apps, native-feel iOS & Android mobile apps, and cross-platform desktop software tailored to your users.",
     tags: ["Next.js & React", "iOS & Android", "Desktop Apps"],
     icon: MonitorSmartphone,
-    accentColor: "from-indigo-400 to-violet-500",
   },
   {
     id: "custom-software-database-architecture",
@@ -65,7 +61,6 @@ const SERVICES: ServiceItem[] = [
       "Bespoke enterprise software, distributed APIs, and fault-tolerant SQL/NoSQL database schemas engineered for security and massive scale.",
     tags: ["System Design", "Distributed APIs", "Database Tuning"],
     icon: Database,
-    accentColor: "from-cyan-400 to-teal-500",
   },
   {
     id: "game-ecommerce-development",
@@ -76,7 +71,6 @@ const SERVICES: ServiceItem[] = [
       "Interactive 2D/3D gaming experiences and lightning-fast headless e-commerce platforms optimized for checkout conversion and global traffic.",
     tags: ["Headless Commerce", "Interactive 3D", "Payment Engines"],
     icon: Gamepad2,
-    accentColor: "from-purple-400 to-indigo-500",
   },
   {
     id: "seo-b2b-demand-generation",
@@ -87,7 +81,6 @@ const SERVICES: ServiceItem[] = [
       "Data-driven technical SEO, programmatic content ecosystems, and full-funnel B2B demand generation engines that turn visitors into revenue.",
     tags: ["Technical SEO", "B2B Funnel", "Growth Analytics"],
     icon: LineChart,
-    accentColor: "from-emerald-400 to-cyan-500",
   },
 ];
 
@@ -95,27 +88,27 @@ export default function ServicesSection() {
   return (
     <section
       id="services"
-      className="relative py-24 sm:py-32 overflow-hidden border-t border-white/[0.06]"
+      className="relative py-24 sm:py-32 overflow-hidden border-t border-slate-200 dark:border-white/[0.06]"
     >
       {/* Background Subtle Ambient Glows */}
       <div className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 h-[420px] w-[780px] rounded-full bg-cyan-500/5 blur-[150px]" />
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 h-[420px] w-[780px] rounded-full bg-cyan-500/10 dark:bg-cyan-500/5 blur-[150px]" />
         <div className="absolute bottom-10 right-10 h-[320px] w-[320px] rounded-full bg-indigo-500/10 blur-[130px]" />
       </div>
 
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         {/* Section Header */}
         <div className="mx-auto max-w-3xl text-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/25 bg-cyan-500/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-widest text-cyan-300">
+          <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-widest text-cyan-700 dark:text-cyan-300">
             Our Capabilities
           </div>
-          <h2 className="mt-4 text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
+          <h2 className="mt-4 text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-4xl lg:text-5xl">
             Engineered for{" "}
-            <span className="bg-gradient-to-r from-cyan-300 via-sky-400 to-indigo-400 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-cyan-600 via-sky-600 to-indigo-600 dark:from-cyan-300 dark:via-sky-400 dark:to-indigo-400 bg-clip-text text-transparent">
               Full-Spectrum Growth
             </span>
           </h2>
-          <p className="mt-4 text-base sm:text-lg text-slate-400 leading-relaxed">
+          <p className="mt-4 text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed">
             Whether you&apos;re launching a disruptive startup MVP in weeks or
             modernizing mission-critical enterprise systems, Tech Canvix delivers
             end-to-end execution.
@@ -129,60 +122,62 @@ export default function ServicesSection() {
             return (
               <div
                 key={service.id}
-                className="group relative flex flex-col justify-between rounded-2xl border border-slate-800/90 bg-slate-900/40 p-7 sm:p-8 backdrop-blur-xl transition-all duration-500 hover:-translate-y-1.5 hover:border-cyan-400/70 hover:bg-slate-900/75 hover:shadow-[0_0_35px_-5px_rgba(34,211,238,0.35),inset_0_0_20px_rgba(34,211,238,0.08)]"
+                className="group relative flex flex-col justify-between rounded-2xl border border-slate-200/90 dark:border-slate-800/90 bg-white/80 dark:bg-slate-900/40 p-7 sm:p-8 backdrop-blur-xl transition-all duration-500 hover:-translate-y-1.5 hover:border-cyan-500 dark:hover:border-cyan-400/70 hover:bg-white dark:hover:bg-slate-900/75 hover:shadow-[0_0_35px_-5px_rgba(6,182,212,0.35),inset_0_0_20px_rgba(34,211,238,0.06)]"
               >
                 {/* Top edge glowing highlight line on hover */}
-                <div className="pointer-events-none absolute inset-x-8 -top-px h-px bg-gradient-to-r from-transparent via-cyan-400 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+                <div className="pointer-events-none absolute inset-x-8 -top-px h-px bg-gradient-to-r from-transparent via-cyan-500 dark:via-cyan-400 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
 
                 {/* Bottom edge subtle glow line on hover */}
-                <div className="pointer-events-none absolute inset-x-12 -bottom-px h-px bg-gradient-to-r from-transparent via-indigo-400/80 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+                <div className="pointer-events-none absolute inset-x-12 -bottom-px h-px bg-gradient-to-r from-transparent via-indigo-500/80 dark:via-indigo-400/80 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
 
                 <div>
                   {/* Icon & Service Number Row */}
                   <div className="flex items-center justify-between">
-                    {/* Minimalist Modern Tech Icon Box */}
-                    <div className="relative flex h-13 w-13 items-center justify-center rounded-xl border border-white/10 bg-slate-950/80 p-3.5 text-cyan-400 shadow-inner transition-all duration-300 group-hover:border-cyan-400/50 group-hover:bg-cyan-500/10 group-hover:text-cyan-300 group-hover:shadow-[0_0_20px_rgba(34,211,238,0.25)]">
+                    <div className="relative flex h-13 w-13 items-center justify-center rounded-xl border border-slate-200 dark:border-white/10 bg-cyan-50/70 dark:bg-slate-950/80 p-3.5 text-cyan-600 dark:text-cyan-400 shadow-inner transition-all duration-300 group-hover:border-cyan-400/60 group-hover:bg-cyan-500/15 group-hover:text-cyan-700 dark:group-hover:text-cyan-300 group-hover:shadow-[0_0_20px_rgba(34,211,238,0.25)]">
                       <IconComponent className="h-6 w-6 stroke-[1.75] transition-transform duration-300 group-hover:scale-110" />
                     </div>
 
-                    <span className="font-mono text-xs font-semibold tracking-widest text-slate-600 transition-colors duration-300 group-hover:text-cyan-400/80">
+                    <span className="font-mono text-xs font-semibold tracking-widest text-slate-400 dark:text-slate-600 transition-colors duration-300 group-hover:text-cyan-600 dark:group-hover:text-cyan-400/80">
                       //{service.number}
                     </span>
                   </div>
 
                   {/* Service Title */}
-                  <h3 className="mt-6 text-xl font-bold tracking-tight text-white transition-colors duration-300 group-hover:text-cyan-200">
+                  <h3 className="mt-6 text-xl font-bold tracking-tight text-slate-900 dark:text-white transition-colors duration-300 group-hover:text-cyan-700 dark:group-hover:text-cyan-200">
                     {service.title}
                   </h3>
 
                   {/* Highlighted Subtitle */}
-                  <p className="mt-1.5 text-xs font-medium uppercase tracking-wider text-cyan-400/90">
+                  <p className="mt-1.5 text-xs font-medium uppercase tracking-wider text-cyan-700 dark:text-cyan-400/90">
                     {service.subtitle}
                   </p>
 
                   {/* Short Description */}
-                  <p className="mt-3.5 text-sm leading-relaxed text-slate-400 group-hover:text-slate-300 transition-colors duration-300">
+                  <p className="mt-3.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400 group-hover:text-slate-700 dark:group-hover:text-slate-300 transition-colors duration-300">
                     {service.description}
                   </p>
                 </div>
 
                 {/* Tags & Interactive Learn More Footer */}
-                <div className="mt-7 pt-5 border-t border-white/[0.06] flex flex-col gap-4">
+                <div className="mt-7 pt-5 border-t border-slate-200/80 dark:border-white/[0.06] flex flex-col gap-4">
                   <div className="flex flex-wrap gap-2">
                     {service.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="rounded-md border border-white/[0.07] bg-white/[0.02] px-2.5 py-1 text-[11px] font-medium text-slate-400 transition-colors duration-300 group-hover:border-cyan-500/20 group-hover:text-slate-300"
+                        className="rounded-md border border-slate-200 dark:border-white/[0.07] bg-slate-100/80 dark:bg-white/[0.02] px-2.5 py-1 text-[11px] font-medium text-slate-600 dark:text-slate-400 transition-colors duration-300 group-hover:border-cyan-500/30 group-hover:text-slate-800 dark:group-hover:text-slate-300"
                       >
                         {tag}
                       </span>
                     ))}
                   </div>
 
-                  <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-400 transition-colors duration-300 group-hover:text-cyan-300">
+                  <a
+                    href="#consultation"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400 transition-colors duration-300 group-hover:text-cyan-600 dark:group-hover:text-cyan-300"
+                  >
                     <span>Explore capability</span>
                     <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </div>
+                  </a>
                 </div>
               </div>
             );
@@ -192,4 +187,3 @@ export default function ServicesSection() {
     </section>
   );
 }
-
