@@ -6,82 +6,131 @@ interface TechCanvixLogoProps {
 }
 
 /**
- * Custom Futuristic "TC" (Tech Canvix) Monogram & Digital Canvas Hex Emblem
+ * Official TechCanvix "TC" Logo (Pixelated Lightning "T" + Interlocking Geometric "C")
  */
 export default function TechCanvixLogo({
   className = "",
-  size = 40,
+  size = 42,
 }: TechCanvixLogoProps) {
   return (
     <div
-      className={`relative inline-flex items-center justify-center rounded-xl border border-cyan-500/40 bg-gradient-to-br from-slate-900 via-slate-950 to-indigo-950 dark:from-cyan-500/20 dark:via-indigo-500/15 dark:to-slate-950 shadow-[0_0_22px_rgba(6,182,212,0.25)] transition-all duration-300 group-hover:border-cyan-400/70 group-hover:shadow-[0_0_30px_rgba(6,182,212,0.45)] ${className}`}
+      className={`relative inline-flex items-center justify-center rounded-xl border border-emerald-500/35 bg-white dark:bg-slate-900/95 shadow-[0_0_22px_rgba(5,214,108,0.22)] transition-all duration-300 group-hover:border-emerald-400/70 group-hover:shadow-[0_0_30px_rgba(5,214,108,0.4)] ${className}`}
       style={{ width: size, height: size }}
     >
       <svg
-        viewBox="0 0 48 48"
+        viewBox="12 10 76 70"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className="h-3/4 w-3/4"
+        className="h-[82%] w-[82%]"
       >
         <defs>
           <linearGradient
-            id="tcHexGrad"
-            x1="4"
-            y1="4"
-            x2="44"
-            y2="44"
-            gradientUnits="userSpaceOnUse"
-          >
-            <stop offset="0%" stopColor="#22d3ee" />
-            <stop offset="50%" stopColor="#38bdf8" />
-            <stop offset="100%" stopColor="#818cf8" />
-          </linearGradient>
-          <linearGradient
-            id="tcCoreGrad"
-            x1="12"
+            id="tcLogoGreenTeal"
+            x1="58"
             y1="14"
-            x2="38"
-            y2="36"
+            x2="28"
+            y2="78"
             gradientUnits="userSpaceOnUse"
           >
-            <stop offset="0%" stopColor="#67e8f9" />
-            <stop offset="100%" stopColor="#6366f1" />
+            <stop offset="0%" stopColor="#1eff2e" />
+            <stop offset="45%" stopColor="#05d66c" />
+            <stop offset="100%" stopColor="#00938a" />
           </linearGradient>
         </defs>
 
-        {/* Outer Futuristic Hexagon Frame */}
-        <polygon
-          points="24,3 43,13.5 43,34.5 24,45 5,34.5 5,13.5"
-          stroke="url(#tcHexGrad)"
-          strokeWidth="2.2"
-          fill="rgba(6, 182, 212, 0.08)"
+        {/* Digital Dispersing Pixel Squares (Left of T) */}
+        <rect
+          x="27.5"
+          y="31.5"
+          width="4.2"
+          height="4.2"
+          rx="0.5"
+          fill="url(#tcLogoGreenTeal)"
+        />
+        <rect
+          x="21"
+          y="36.2"
+          width="4"
+          height="4"
+          rx="0.5"
+          fill="url(#tcLogoGreenTeal)"
+        />
+        <rect
+          x="17"
+          y="42"
+          width="2.8"
+          height="2.8"
+          rx="0.4"
+          fill="url(#tcLogoGreenTeal)"
+        />
+        <rect
+          x="22.8"
+          y="43.5"
+          width="4.2"
+          height="4.2"
+          rx="0.5"
+          fill="url(#tcLogoGreenTeal)"
+        />
+        <rect
+          x="19.8"
+          y="48.8"
+          width="3"
+          height="3"
+          rx="0.4"
+          fill="url(#tcLogoGreenTeal)"
+        />
+        <rect
+          x="24.5"
+          y="53.5"
+          width="2.8"
+          height="2.8"
+          rx="0.4"
+          fill="url(#tcLogoGreenTeal)"
         />
 
-        {/* Stylized "T" + "C" Interlocking Tech Monogram */}
+        {/* Lightning-Bolt "T" with Pixelated Left Edge */}
         <path
-          d="M13 15.5H35"
-          stroke="url(#tcCoreGrad)"
-          strokeWidth="3.2"
-          strokeLinecap="round"
-        />
-        <path
-          d="M21 15.5V34"
-          stroke="#22d3ee"
-          strokeWidth="3.2"
-          strokeLinecap="round"
-        />
-        <path
-          d="M34 22.5H27.5C25.8 22.5 24.5 23.8 24.5 25.5V30.5C24.5 32.2 25.8 33.5 27.5 33.5H34.5"
-          stroke="#818cf8"
-          strokeWidth="3"
-          strokeLinecap="round"
+          d="M 26 17
+             L 70 17
+             L 62.5 29
+             L 50.5 29
+             L 38.5 48
+             L 46.8 48
+             L 32.2 74
+             L 32.2 56.5
+             L 29.8 56.5
+             L 29.8 51.8
+             L 26.5 51.8
+             L 26.5 47.5
+             L 29.8 47.5
+             L 29.8 43.5
+             L 26.5 43.5
+             L 26.5 39.2
+             L 30.5 39.2
+             L 37.2 29
+             L 19.5 29
+             Z"
+          fill="url(#tcLogoGreenTeal)"
         />
 
-        {/* Glowing Circuit Node Accents */}
-        <circle cx="24" cy="3" r="2" fill="#67e8f9" />
-        <circle cx="34.5" cy="33.5" r="2" fill="#a5b4fc" />
+        {/* Interlocking Geometric "C" (Dark Forest Teal in Light Mode, Crisp Mint-White in Dark Mode) */}
+        <path
+          d="M 42.2 46
+             C 46.5 35.5, 54.5 30, 65 30
+             L 83 30
+             L 76 40.5
+             L 63 40.5
+             C 56 40.5, 52 45.2, 52 52
+             C 52 58.8, 56 63.5, 63 63.5
+             L 79 63.5
+             L 72 74
+             L 61.5 74
+             C 51 74, 44.5 67.5, 43.5 57.5
+             L 50.2 46
+             Z"
+          className="fill-[#032b22] dark:fill-[#e2f8f0]"
+        />
       </svg>
-      <span className="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-cyan-400 shadow-[0_0_8px_#22d3ee]" />
     </div>
   );
 }

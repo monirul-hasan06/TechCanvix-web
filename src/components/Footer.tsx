@@ -11,9 +11,9 @@ export default function Footer() {
           <div className="md:col-span-5">
             <a href="#" className="group inline-flex items-center gap-3">
               <TechCanvixLogo size={40} />
-              <span className="text-xl font-bold tracking-tight text-slate-900 dark:text-white">
-                Tech{" "}
-                <span className="bg-gradient-to-r from-cyan-600 to-indigo-600 dark:from-cyan-400 dark:to-indigo-400 bg-clip-text text-transparent">
+              <span className="text-xl font-bold tracking-tight text-[#032b22] dark:text-white">
+                Tech
+                <span className="bg-gradient-to-r from-[#16e032] via-[#05c46b] to-[#00938a] bg-clip-text text-transparent">
                   Canvix
                 </span>
               </span>
