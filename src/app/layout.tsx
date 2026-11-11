@@ -5,6 +5,13 @@ export const metadata: Metadata = {
   title: "Tech Canvix | Accelerate Your Business with Next-Gen Technology",
   description:
     "From rapid No-Code MVPs for startups to complex Application Modernization for enterprises, we build scalable software, apps, and digital marketing engines.",
+  icons: {
+    icon: [
+      { url: "/favicon.svg", type: "image/svg+xml" },
+    ],
+    shortcut: ["/favicon.svg"],
+    apple: ["/favicon.svg"],
+  },
 };
 
 export default function RootLayout({
