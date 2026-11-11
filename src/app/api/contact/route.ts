@@ -1,0 +1,57 @@
+import { NextResponse } from "next/server";
+
+const TARGET_EMAIL = "techcanvix@gmail.com";
+
+export async function POST(request: Request) {
+  try {
+    const body = await request.json();
+    const { name, email, company, service, message } = body;
+
+    if (!name || !email) {
+      return NextResponse.json(
+        { error: "Name and email are required." },
+        { status: 400 }
+      );
+    }
+
+    // Forward notification directly to techcanvix@gmail.com via FormSubmit AJAX API
+    const response = await fetch(
+      `https://formsubmit.co/ajax/${TARGET_EMAIL}`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          _subject: `[Tech Canvix Website] New Consultation Request: ${service || "General Inquiry"}`,
+          Name: name,
+          Email: email,
+          Company: company || "Not specified",
+          "Requested Service": service || "General Inquiry",
+          "Project Details": message || "No additional details provided.",
+          _template: "table",
+        }),
+      }
+    );
+
+    const result = await response.json().catch(() => null);
+
+    return NextResponse.json({
+      success: true,
+      notifiedEmail: TARGET_EMAIL,
+      formSubmitResult: result,
+    });
+  } catch (error) {
+    console.error("Contact notification error:", error);
+    return NextResponse.json(
+      {
+        success: false,
+        notifiedEmail: TARGET_EMAIL,
+        error: "Failed to dispatch automatic email notification.",
+      },
+      { status: 500 }
+    );
+  }
+}
+

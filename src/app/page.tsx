@@ -3,6 +3,7 @@ import HeroSection from "@/components/HeroSection";
 import ServicesSection from "@/components/ServicesSection";
 import SolutionsSection from "@/components/SolutionsSection";
 import ArchitectureSection from "@/components/ArchitectureSection";
+import AboutSection from "@/components/AboutSection";
 import ConsultationSection from "@/components/ConsultationSection";
 import Footer from "@/components/Footer";
 
@@ -15,6 +16,7 @@ export default function HomePage() {
         <ServicesSection />
         <SolutionsSection />
         <ArchitectureSection />
+        <AboutSection />
         <ConsultationSection />
       </main>
       <Footer />
