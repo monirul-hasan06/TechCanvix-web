@@ -23,10 +23,12 @@ export async function POST(request: Request) {
           "Content-Type": "application/json",
           Accept: "application/json",
         },
+        signal: AbortSignal.timeout(10_000),
         body: JSON.stringify({
           _subject: `[Tech Canvix Website] New Consultation Request: ${service || "General Inquiry"}`,
           Name: name,
           Email: email,
+          _replyto: email,
           Company: company || "Not specified",
           "Requested Service": service || "General Inquiry",
           "Project Details": message || "No additional details provided.",
@@ -36,6 +38,21 @@ export async function POST(request: Request) {
     );
 
     const result = await response.json().catch(() => null);
+
+    if (
+      !response.ok ||
+      (result && (result.success === false || result.success === "false"))
+    ) {
+      console.error("FormSubmit rejected contact notification:", response.status, result);
+      return NextResponse.json(
+        {
+          success: false,
+          notifiedEmail: TARGET_EMAIL,
+          error: "The email provider rejected the notification.",
+        },
+        { status: 502 }
+      );
+    }
 
     return NextResponse.json({
       success: true,

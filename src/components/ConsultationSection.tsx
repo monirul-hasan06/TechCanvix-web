@@ -71,9 +71,9 @@ export default function ConsultationSection() {
       setSubmitted(true);
     } catch {
       setErrorMsg(
-        "We also prepared a direct email link below to ensure your message reaches techcanvix@gmail.com immediately."
+        "Automatic notification failed. Use the direct email button below to send your request manually."
       );
-      setSubmitted(true);
+      setSubmitted(false);
     } finally {
       setIsSubmitting(false);
     }
@@ -229,6 +229,14 @@ export default function ConsultationSection() {
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-6">
+                  {errorMsg && (
+                    <p
+                      role="alert"
+                      className="rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-700 dark:text-amber-300"
+                    >
+                      {errorMsg} You can also use the Direct Email button below.
+                    </p>
+                  )}
                   <div>
                     <label className="block text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-3">
                       Select Primary Focus Area
