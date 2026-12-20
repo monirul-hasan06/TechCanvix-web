@@ -107,12 +107,22 @@ export default function PricingSection() {
         }),
       });
       const result = await response.json().catch(() => null);
+      const providerMessage = typeof result?.message === "string" ? result.message : "";
       if (!response.ok || result?.success === false || result?.success === "false") {
-        throw new Error(result?.message || "FormSubmit rejected the inquiry.");
+        if (/activat/i.test(providerMessage)) {
+          throw new Error("ACTIVATION");
+        }
+        throw new Error(providerMessage || "FormSubmit rejected the inquiry.");
       }
       setSubmitted(true);
-    } catch {
-      setErrorMsg("The form could not notify us automatically. Use Send via Email App so the same details reach our inbox.");
+    } catch (error) {
+      if (error instanceof Error && error.message === "ACTIVATION") {
+        setErrorMsg(
+          `FormSubmit sent a one-time activation link to ${OFFICIAL_EMAIL}. Open that email, click Activate Form, then send this inquiry again.`
+        );
+      } else {
+        setErrorMsg("The form could not notify us automatically. Use Send via Email App so the same details reach our inbox.");
+      }
     } finally {
       setIsSubmitting(false);
     }
