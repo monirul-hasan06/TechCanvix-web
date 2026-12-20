@@ -9,7 +9,7 @@ export default function Footer() {
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12 pb-12 border-b border-slate-200 dark:border-white/[0.06]">
           {/* Col 1: Brand Info */}
           <div className="md:col-span-5">
-            <a href="#" className="group inline-flex items-center gap-3">
+            <a href="/" className="group inline-flex items-center gap-3">
               <TechCanvixLogo size={40} />
               <span className="text-xl font-bold tracking-tight text-[#032b22] dark:text-white">
                 Tech
@@ -59,7 +59,7 @@ export default function Footer() {
             <ul className="mt-4 space-y-2.5 text-sm text-slate-600 dark:text-slate-400">
               <li>
                 <a
-                  href="#services"
+                  href="/services"
                   className="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors"
                 >
                   Services
@@ -67,7 +67,7 @@ export default function Footer() {
               </li>
               <li>
                 <a
-                  href="#solutions"
+                  href="/#solutions"
                   className="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors"
                 >
                   Startup & Enterprise Tracks
@@ -75,7 +75,7 @@ export default function Footer() {
               </li>
               <li>
                 <a
-                  href="#architecture"
+                  href="/#architecture"
                   className="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors"
                 >
                   Engineering Process
@@ -83,7 +83,7 @@ export default function Footer() {
               </li>
               <li>
                 <a
-                  href="#about"
+                  href="/#about"
                   className="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors"
                 >
                   About Tech Canvix
@@ -91,7 +91,7 @@ export default function Footer() {
               </li>
               <li>
                 <a
-                  href="#consultation"
+                  href="/#consultation"
                   className="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors"
                 >
                   Book a Consultation

@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
+import { getAllServices } from "@/data/services";
 import {
   Send,
   CheckCircle2,
@@ -11,14 +12,7 @@ import {
   Loader2,
 } from "lucide-react";
 
-const SERVICE_OPTIONS = [
-  "Application Modernization",
-  "Rapid MVP Development (Low-Code / No-Code)",
-  "Web, Mobile & Desktop Development",
-  "Custom Software & Database Architecture",
-  "Game & E-commerce Development",
-  "SEO & B2B Demand Generation",
-];
+const SERVICE_OPTIONS = getAllServices().map((service) => service.title);
 
 const OFFICIAL_EMAIL = "techcanvix@gmail.com";
 
@@ -33,6 +27,13 @@ export default function ConsultationSection() {
     company: "",
     message: "",
   });
+
+  useEffect(() => {
+    const requested = new URLSearchParams(window.location.search).get("service");
+    if (requested && SERVICE_OPTIONS.includes(requested)) {
+      setSelectedService(requested);
+    }
+  }, []);
 
   const buildMailtoLink = () => {
     const subject = encodeURIComponent(
@@ -82,7 +83,7 @@ export default function ConsultationSection() {
   return (
     <section
       id="consultation"
-      className="relative py-24 sm:py-32 overflow-hidden border-t border-slate-200 dark:border-white/[0.06]"
+      className="relative scroll-mt-28 py-24 sm:py-32 overflow-hidden border-t border-slate-200 dark:border-white/[0.06]"
     >
       {/* Background Radial Glow */}
       <div className="pointer-events-none absolute inset-0 -z-10">

@@ -19,7 +19,7 @@ export default function AboutSection() {
   return (
     <section
       id="about"
-      className="relative py-24 sm:py-32 overflow-hidden border-t border-slate-200 dark:border-white/[0.06]"
+      className="relative scroll-mt-28 py-24 sm:py-32 overflow-hidden border-t border-slate-200 dark:border-white/[0.06]"
     >
       {/* Ambient Background Glow */}
       <div className="pointer-events-none absolute inset-0 -z-10">

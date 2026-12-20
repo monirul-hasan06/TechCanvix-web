@@ -38,7 +38,7 @@ export default function ArchitectureSection() {
   return (
     <section
       id="architecture"
-      className="relative py-24 sm:py-32 border-t border-slate-200 dark:border-white/[0.06] bg-slate-100/70 dark:bg-slate-950/40 transition-colors duration-300"
+      className="relative scroll-mt-28 py-24 sm:py-32 border-t border-slate-200 dark:border-white/[0.06] bg-slate-100/70 dark:bg-slate-950/40 transition-colors duration-300"
     >
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <div className="mx-auto max-w-3xl text-center">
