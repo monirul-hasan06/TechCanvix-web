@@ -1,6 +1,7 @@
 import React from "react";
 import { Mail, MapPin, ExternalLink } from "lucide-react";
 import TechCanvixLogo from "./TechCanvixLogo";
+import { OFFICIAL_EMAIL } from "@/data/site";
 
 export default function Footer() {
   return (
@@ -23,7 +24,7 @@ export default function Footer() {
               Application Modernization, scalable custom software, and B2B
               demand generation engines.
             </p>
-            <div className="mt-5 flex items-center gap-3">
+            <div className="mt-5 flex flex-wrap items-center gap-3">
               <a
                 href="https://web.facebook.com/techcanvix"
                 target="_blank"
@@ -42,11 +43,11 @@ export default function Footer() {
               </a>
 
               <a
-                href="mailto:techcanvix@gmail.com"
-                className="inline-flex items-center gap-2 rounded-lg border border-cyan-500/30 bg-cyan-500/10 px-3.5 py-2 text-xs font-semibold text-cyan-700 dark:text-cyan-300 transition-colors hover:border-cyan-500 hover:text-cyan-900 dark:hover:text-white"
+                href={`mailto:${OFFICIAL_EMAIL}`}
+                className="inline-flex max-w-full items-center gap-2 rounded-lg border border-cyan-500/30 bg-cyan-500/10 px-3.5 py-2 text-xs font-semibold text-cyan-700 dark:text-cyan-300 transition-colors hover:border-cyan-500 hover:text-cyan-900 dark:hover:text-white"
               >
-                <Mail className="h-3.5 w-3.5" />
-                <span>techcanvix@gmail.com</span>
+                <Mail className="h-3.5 w-3.5 shrink-0" />
+                <span className="break-all">{OFFICIAL_EMAIL}</span>
               </a>
             </div>
           </div>
@@ -109,10 +110,10 @@ export default function Footer() {
               <p className="flex items-center gap-2.5">
                 <Mail className="h-4 w-4 text-cyan-600 dark:text-cyan-400 shrink-0" />
                 <a
-                  href="mailto:techcanvix@gmail.com"
-                  className="text-slate-900 dark:text-slate-200 hover:text-cyan-600 dark:hover:text-cyan-300 transition-colors font-medium"
+                  href={`mailto:${OFFICIAL_EMAIL}`}
+                  className="break-all text-slate-900 dark:text-slate-200 hover:text-cyan-600 dark:hover:text-cyan-300 transition-colors font-medium"
                 >
-                  techcanvix@gmail.com
+                  {OFFICIAL_EMAIL}
                 </a>
               </p>
               <p className="flex items-center gap-2.5">
@@ -141,10 +142,10 @@ export default function Footer() {
             </a>
             <span>•</span>
             <a
-              href="mailto:techcanvix@gmail.com"
-              className="hover:text-slate-800 dark:hover:text-slate-300 transition-colors"
+              href={`mailto:${OFFICIAL_EMAIL}`}
+              className="break-all text-center hover:text-slate-800 dark:hover:text-slate-300 transition-colors"
             >
-              techcanvix@gmail.com
+              {OFFICIAL_EMAIL}
             </a>
           </div>
         </div>

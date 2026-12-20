@@ -10,6 +10,7 @@ import {
   Rocket,
   Mail,
 } from "lucide-react";
+import { OFFICIAL_EMAIL } from "@/data/site";
 
 const BANNER_PILLARS = [
   {
@@ -185,11 +186,11 @@ export default function HeroSection() {
             {/* Direct Contact Strip from Banner */}
             <div className="mt-8 flex flex-wrap items-center gap-5 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
               <a
-                href="mailto:techcanvix@gmail.com"
-                className="inline-flex items-center gap-2 font-medium hover:text-emerald-600 dark:hover:text-[#1eff2e] transition-colors"
+                href={`mailto:${OFFICIAL_EMAIL}`}
+                className="inline-flex min-w-0 items-center gap-2 font-medium hover:text-emerald-600 dark:hover:text-[#1eff2e] transition-colors"
               >
-                <Mail className="h-4 w-4 text-emerald-600 dark:text-[#1eff2e]" />
-                <span>techcanvix@gmail.com</span>
+                <Mail className="h-4 w-4 shrink-0 text-emerald-600 dark:text-[#1eff2e]" />
+                <span className="break-all">{OFFICIAL_EMAIL}</span>
               </a>
               <span className="text-slate-300 dark:text-slate-700">|</span>
               <a

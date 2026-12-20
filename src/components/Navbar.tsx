@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { Menu, X, ArrowUpRight, Mail, Sun, Moon } from "lucide-react";
 import TechCanvixLogo from "./TechCanvixLogo";
 import { useTheme } from "./ThemeProvider";
+import { OFFICIAL_EMAIL } from "@/data/site";
 
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -90,8 +91,8 @@ export default function Navbar() {
           </a>
 
           <a
-            href="mailto:techcanvix@gmail.com"
-            title="Email techcanvix@gmail.com"
+            href={`mailto:${OFFICIAL_EMAIL}`}
+            title={`Email ${OFFICIAL_EMAIL}`}
             className="flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 dark:border-white/10 bg-slate-100/80 dark:bg-white/[0.03] text-slate-700 dark:text-slate-300 transition-all duration-300 hover:border-cyan-400/50 hover:bg-cyan-500/15 hover:text-cyan-600 dark:hover:text-cyan-300"
           >
             <Mail className="h-4 w-4" />
@@ -168,7 +169,7 @@ export default function Navbar() {
             >
               About Us
             </a>
-            <div className="flex items-center gap-3 pt-2">
+            <div className="flex flex-col items-start gap-2 pt-2">
               <a
                 href="https://web.facebook.com/techcanvix"
                 target="_blank"
@@ -177,12 +178,11 @@ export default function Navbar() {
               >
                 Facebook Page
               </a>
-              <span className="text-slate-400 dark:text-slate-600">•</span>
               <a
-                href="mailto:techcanvix@gmail.com"
-                className="text-xs font-medium text-cyan-600 dark:text-cyan-400 hover:underline"
+                href={`mailto:${OFFICIAL_EMAIL}`}
+                className="break-all text-xs font-medium text-cyan-600 dark:text-cyan-400 hover:underline"
               >
-                techcanvix@gmail.com
+                {OFFICIAL_EMAIL}
               </a>
             </div>
             <a

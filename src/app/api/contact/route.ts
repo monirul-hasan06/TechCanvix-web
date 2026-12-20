@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
+import { OFFICIAL_EMAIL } from "@/data/site";
 
-const TARGET_EMAIL = "techcanvix@gmail.com";
+const TARGET_EMAIL = OFFICIAL_EMAIL;
 
 export async function POST(request: Request) {
   try {
@@ -14,7 +15,7 @@ export async function POST(request: Request) {
       );
     }
 
-    // Forward notification directly to techcanvix@gmail.com via FormSubmit AJAX API
+    // Forward notification directly to the official inbox via FormSubmit AJAX API
     const response = await fetch(
       `https://formsubmit.co/ajax/${TARGET_EMAIL}`,
       {

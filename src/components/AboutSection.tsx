@@ -14,6 +14,7 @@ import {
   Rocket,
 } from "lucide-react";
 import TechCanvixLogo from "./TechCanvixLogo";
+import { OFFICIAL_EMAIL } from "@/data/site";
 
 export default function AboutSection() {
   return (
@@ -88,13 +89,13 @@ export default function AboutSection() {
                 </div>
               </div>
 
-              <div className="mt-6 pt-5 border-t border-emerald-500/20 flex flex-wrap items-center justify-between gap-3 text-xs">
+              <div className="mt-6 pt-5 border-t border-emerald-500/20 flex flex-col items-start gap-3 text-xs">
                 <a
-                  href="mailto:techcanvix@gmail.com"
-                  className="inline-flex items-center gap-2 text-emerald-300 hover:text-white font-semibold"
+                  href={`mailto:${OFFICIAL_EMAIL}`}
+                  className="inline-flex min-w-0 items-center gap-2 text-emerald-300 hover:text-white font-semibold"
                 >
-                  <Mail className="h-4 w-4 text-[#1eff2e]" />
-                  <span>techcanvix@gmail.com</span>
+                  <Mail className="h-4 w-4 shrink-0 text-[#1eff2e]" />
+                  <span className="break-all">{OFFICIAL_EMAIL}</span>
                 </a>
                 <a
                   href="https://web.facebook.com/techcanvix"
@@ -181,11 +182,11 @@ export default function AboutSection() {
               </a>
 
               <a
-                href="mailto:techcanvix@gmail.com"
-                className="inline-flex items-center gap-2.5 rounded-xl border border-teal-500/40 bg-teal-500/10 px-5 py-3 text-sm font-semibold text-teal-800 dark:text-teal-300 transition-all duration-300 hover:border-teal-400 hover:bg-teal-500 hover:text-white"
+                href={`mailto:${OFFICIAL_EMAIL}`}
+                className="inline-flex max-w-full items-center gap-2.5 rounded-xl border border-teal-500/40 bg-teal-500/10 px-5 py-3 text-sm font-semibold text-teal-800 dark:text-teal-300 transition-all duration-300 hover:border-teal-400 hover:bg-teal-500 hover:text-white"
               >
-                <Mail className="h-4 w-4" />
-                <span>techcanvix@gmail.com</span>
+                <Mail className="h-4 w-4 shrink-0" />
+                <span className="break-all">{OFFICIAL_EMAIL}</span>
               </a>
             </div>
           </div>
@@ -220,10 +221,10 @@ export default function AboutSection() {
                       Official Inquiry & Support Email
                     </p>
                     <a
-                      href="mailto:techcanvix@gmail.com"
-                      className="text-sm font-semibold text-slate-900 dark:text-white hover:text-emerald-600 dark:hover:text-[#1eff2e] transition-colors"
+                      href={`mailto:${OFFICIAL_EMAIL}`}
+                      className="block break-all text-sm font-semibold text-slate-900 dark:text-white hover:text-emerald-600 dark:hover:text-[#1eff2e] transition-colors"
                     >
-                      techcanvix@gmail.com
+                      {OFFICIAL_EMAIL}
                     </a>
                   </div>
                 </div>
@@ -270,8 +271,8 @@ export default function AboutSection() {
                   </span>{" "}
                   Every consultation request submitted on this site is routed
                   directly to{" "}
-                  <span className="underline decoration-emerald-500/50 font-medium text-slate-900 dark:text-white">
-                    techcanvix@gmail.com
+                  <span className="underline decoration-emerald-500/50 font-medium text-slate-900 dark:text-white break-all">
+                    {OFFICIAL_EMAIL}
                   </span>{" "}
                   so our team can respond immediately.
                 </p>

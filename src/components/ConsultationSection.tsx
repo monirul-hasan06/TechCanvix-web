@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { getAllServices } from "@/data/services";
+import { OFFICIAL_EMAIL } from "@/data/site";
 import {
   Send,
   CheckCircle2,
@@ -13,8 +14,6 @@ import {
 } from "lucide-react";
 
 const SERVICE_OPTIONS = getAllServices().map((service) => service.title);
-
-const OFFICIAL_EMAIL = "techcanvix@gmail.com";
 
 export default function ConsultationSection() {
   const [selectedService, setSelectedService] = useState(SERVICE_OPTIONS[0]);
@@ -112,7 +111,7 @@ export default function ConsultationSection() {
               . Every inquiry submitted here automatically notifies our team at{" "}
               <a
                 href={`mailto:${OFFICIAL_EMAIL}`}
-                className="font-semibold text-cyan-700 dark:text-cyan-300 underline decoration-cyan-500/40 hover:text-cyan-600 dark:hover:text-cyan-200"
+                className="font-semibold text-cyan-700 dark:text-cyan-300 underline decoration-cyan-500/40 hover:text-cyan-600 dark:hover:text-cyan-200 break-all"
               >
                 {OFFICIAL_EMAIL}
               </a>{" "}
@@ -130,7 +129,7 @@ export default function ConsultationSection() {
                   </h4>
                   <a
                     href={`mailto:${OFFICIAL_EMAIL}`}
-                    className="mt-0.5 block text-xs text-cyan-700 dark:text-cyan-300 hover:underline"
+                    className="mt-0.5 block text-xs text-cyan-700 dark:text-cyan-300 hover:underline break-all"
                   >
                     {OFFICIAL_EMAIL}
                   </a>
@@ -200,7 +199,7 @@ export default function ConsultationSection() {
                       {selectedService}
                     </span>{" "}
                     has been sent to{" "}
-                    <span className="font-semibold text-cyan-700 dark:text-cyan-300">
+                    <span className="font-semibold text-cyan-700 dark:text-cyan-300 break-all">
                       {OFFICIAL_EMAIL}
                     </span>
                     .
@@ -214,10 +213,15 @@ export default function ConsultationSection() {
                   <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
                     <a
                       href={buildMailtoLink()}
-                      className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 px-5 py-2.5 text-xs font-semibold text-white shadow-[0_0_20px_rgba(6,182,212,0.35)] hover:opacity-95"
+                      className="inline-flex max-w-full items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 px-5 py-2.5 text-xs font-semibold text-white shadow-[0_0_20px_rgba(6,182,212,0.35)] hover:opacity-95"
                     >
-                      <Mail className="h-4 w-4" />
-                      <span>Open in Email Client ({OFFICIAL_EMAIL})</span>
+                      <Mail className="h-4 w-4 shrink-0" />
+                      <span className="min-w-0 text-left leading-snug">
+                        Open in email
+                        <span className="mt-0.5 block text-[10px] font-medium break-all opacity-90">
+                          {OFFICIAL_EMAIL}
+                        </span>
+                      </span>
                     </a>
                     <button
                       type="button"
@@ -346,12 +350,12 @@ export default function ConsultationSection() {
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="flex-1 inline-flex items-center justify-center gap-2.5 rounded-xl bg-gradient-to-r from-cyan-500 via-sky-500 to-indigo-600 px-6 py-4 text-sm font-semibold text-white shadow-[0_0_30px_rgba(6,182,212,0.35)] transition-all duration-300 hover:shadow-[0_0_40px_rgba(6,182,212,0.6)] disabled:opacity-60"
+                      className="flex-1 inline-flex min-w-0 items-center justify-center gap-2.5 rounded-xl bg-gradient-to-r from-cyan-500 via-sky-500 to-indigo-600 px-6 py-4 text-sm font-semibold text-white shadow-[0_0_30px_rgba(6,182,212,0.35)] transition-all duration-300 hover:shadow-[0_0_40px_rgba(6,182,212,0.6)] disabled:opacity-60"
                     >
                       {isSubmitting ? (
                         <>
                           <Loader2 className="h-4 w-4 animate-spin" />
-                          <span>Notifying {OFFICIAL_EMAIL}...</span>
+                          <span className="min-w-0 break-all">Sending to {OFFICIAL_EMAIL}...</span>
                         </>
                       ) : (
                         <>
