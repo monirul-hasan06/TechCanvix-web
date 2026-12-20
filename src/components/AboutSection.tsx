@@ -123,9 +123,9 @@ export default function AboutSection() {
             </div>
 
             <h2 className="mt-4 text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-4xl lg:text-5xl">
-              Where Engineering Precision Meets{" "}
+              Affordable sites from{" "}
               <span className="bg-gradient-to-r from-[#16db2b] via-[#05c46b] to-[#00938a] bg-clip-text text-transparent">
-                Creative Innovation
+                Dhaka
               </span>
             </h2>
 
@@ -133,22 +133,21 @@ export default function AboutSection() {
               <strong className="text-slate-900 dark:text-white">
                 TechCanvix
               </strong>{" "}
-              is a next-generation software engineering, game development, and
-              digital growth team headquartered in{" "}
+              builds entry-level websites and simple web apps for students,
+              small businesses, and startups. We are based in{" "}
               <span className="font-semibold text-emerald-700 dark:text-[#4dff69]">
                 Dhaka, Bangladesh
-              </span>
-              , building scalable products for startups and enterprises
-              worldwide.
+              </span>{" "}
+              and reply from {OFFICIAL_EMAIL}.
             </p>
 
             {/* Core Pillars */}
             <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
               {[
-                "Modern & Responsive Web Development",
-                "Fun, Engaging & Interactive Game Development",
-                "Rapid Startup MVP & Low-Code Acceleration",
-                "Zero-Downtime Legacy App Modernization",
+                "Websites and landing pages from ৳800",
+                "Shops, menus, booking, and directories",
+                "Dashboards and small web apps",
+                "Student pages, invites, and docs from ৳500",
               ].map((pillar) => (
                 <div
                   key={pillar}
@@ -269,8 +268,7 @@ export default function AboutSection() {
                   <span className="font-semibold text-emerald-700 dark:text-[#4dff69]">
                     Instant Gmail Notification:
                   </span>{" "}
-                  Every consultation request submitted on this site is routed
-                  directly to{" "}
+                  Service requests from this site are sent to{" "}
                   <span className="underline decoration-emerald-500/50 font-medium text-slate-900 dark:text-white break-all">
                     {OFFICIAL_EMAIL}
                   </span>{" "}

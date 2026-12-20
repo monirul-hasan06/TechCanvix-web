@@ -6,30 +6,30 @@ import { Compass, Code2, ShieldCheck, TrendingUp } from "lucide-react";
 const STEPS = [
   {
     step: "01",
-    title: "Discovery & Architecture Blueprint",
+    title: "Pick your services",
     description:
-      "We audit your existing systems or startup vision, mapping out database schemas, API contracts, and user journeys before writing a line of code.",
+      "Choose one offer or several from the starting-price list. The label on every card means the first version, not every extra page.",
     icon: Compass,
   },
   {
     step: "02",
-    title: "Agile Engineering & Low-Code Sprints",
+    title: "Email the selection",
     description:
-      "Weekly shippable milestones using Next.js, Flutter/React Native, scalable cloud backends, or rapid low-code engines tailored to your speed goals.",
+      "Send the list with your name and email to dev.get.in.touch@gmail.com from the Services page, or from your own mail app.",
     icon: Code2,
   },
   {
     step: "03",
-    title: "Automated QA & Zero-Downtime Cutover",
+    title: "We contact you",
     description:
-      "End-to-end load testing, security hardening, and containerized CI/CD deployment ensure rock-solid reliability under peak traffic.",
+      "We reply with what is included at the starting price and what would be quoted separately, such as extra pages, a custom backend, or hosting.",
     icon: ShieldCheck,
   },
   {
     step: "04",
-    title: "SEO & B2B Demand Acceleration",
+    title: "We build the first version",
     description:
-      "Post-launch, our growth engineers deploy technical SEO, conversion rate optimization, and automated B2B lead pipelines to scale your revenue.",
+      "After you confirm, we make the site or app you selected and send it back for review.",
     icon: TrendingUp,
   },
 ];
@@ -43,17 +43,16 @@ export default function ArchitectureSection() {
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <div className="mx-auto max-w-3xl text-center">
           <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-widest text-cyan-700 dark:text-cyan-300">
-            How We Deliver
+            How a request works
           </div>
           <h2 className="mt-4 text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-4xl lg:text-5xl">
-            From Blueprint to{" "}
+            Select, email,{" "}
             <span className="bg-gradient-to-r from-cyan-600 via-sky-600 to-indigo-600 dark:from-cyan-300 dark:via-sky-400 dark:to-indigo-400 bg-clip-text text-transparent">
-              Market Dominance
+              then we call you back
             </span>
           </h2>
           <p className="mt-4 text-base sm:text-lg text-slate-600 dark:text-slate-400">
-            A transparent, metrics-driven engineering workflow that bridges
-            software development and B2B revenue growth.
+            You do not need a long brief to start. The message only needs the services you want and a way to reach you.
           </p>
         </div>
 

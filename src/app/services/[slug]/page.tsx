@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
-import { consultationHref, getAllServices, getService } from "@/data/services";
+import { getAllServices, getService } from "@/data/services";
+import { OFFICIAL_EMAIL } from "@/data/site";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://techcanvix.com";
 
@@ -158,13 +159,13 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
             Talk through {service.title}
           </h2>
           <p className="max-w-2xl text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-            The consultation form opens with this capability already selected.
+            Email this capability with any starting-price services you also need.
           </p>
           <a
-            href={consultationHref(service.title)}
+            href={`mailto:${OFFICIAL_EMAIL}?subject=${encodeURIComponent(`[TechCanvix] ${service.title}`)}&body=${encodeURIComponent(`Hello TechCanvix team,\n\nI would like to talk about ${service.title}.\n`)}`}
             className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-cyan-500 to-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-[0_0_20px_rgba(6,182,212,0.35)]"
           >
-            Book a consultation
+            Email this service
             <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
           </a>
         </div>

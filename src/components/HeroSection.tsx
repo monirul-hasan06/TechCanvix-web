@@ -137,17 +137,16 @@ export default function HeroSection() {
 
             {/* Main Headline (Exact required copy) */}
             <h1 className="text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-5xl lg:text-[3.4rem] lg:leading-[1.12]">
-              Accelerate Your Business with{" "}
+              Affordable websites for{" "}
               <span className="bg-gradient-to-r from-[#12c924] via-[#05b869] to-[#00938a] dark:from-[#1eff2e] dark:via-[#05d66c] dark:to-[#14e0d3] bg-clip-text text-transparent drop-shadow-[0_0_30px_rgba(5,214,108,0.25)]">
-                Next-Gen Technology.
+                students and small businesses.
               </span>
             </h1>
 
-            {/* Subheadline (Exact required copy) */}
             <p className="mt-5 max-w-2xl text-base sm:text-lg leading-relaxed text-slate-600 dark:text-slate-300 font-normal">
-              From rapid No-Code MVPs for startups to complex Application
-              Modernization for enterprises, we build scalable software, apps,
-              and digital marketing engines.
+              Landing pages, shops, booking sites, and simple web apps with
+              entry-level starting prices. Pick one service or several, email
+              us, and we will contact you.
             </p>
 
             {/* Official Banner Team Callout Box */}
@@ -165,20 +164,20 @@ export default function HeroSection() {
             <div className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-4 w-full sm:w-auto">
               {/* Primary Button: Book a Consultation */}
               <a
-                href="#consultation"
+                href="/#services"
                 className="group relative inline-flex items-center justify-center gap-3 overflow-hidden rounded-xl bg-gradient-to-r from-[#16db2b] via-[#05c46b] to-[#00938a] px-8 py-4 text-base font-bold text-slate-950 shadow-[0_0_30px_rgba(30,255,46,0.35)] transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_0_45px_rgba(30,255,46,0.55)] active:scale-[0.99]"
               >
-                <span className="relative z-10">Book a Consultation</span>
+                <span className="relative z-10">See services & prices</span>
                 <ArrowRight className="relative z-10 h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" />
                 <div className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/35 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
               </a>
 
               {/* Secondary Button: Explore Services */}
               <a
-                href="#services"
+                href="/#service-request"
                 className="group inline-flex items-center justify-center gap-2.5 rounded-xl border border-slate-300 dark:border-emerald-500/35 bg-white/85 dark:bg-slate-900/70 px-8 py-4 text-base font-semibold text-slate-800 dark:text-slate-200 backdrop-blur-md transition-all duration-300 hover:border-emerald-500 dark:hover:border-[#1eff2e]/70 hover:bg-emerald-50/50 dark:hover:bg-emerald-950/40 hover:text-slate-900 dark:hover:text-white hover:shadow-[0_0_25px_rgba(5,214,108,0.2)]"
               >
-                <span>Explore Services</span>
+                <span>Email a request</span>
                 <ChevronRight className="h-4 w-4 text-emerald-600 dark:text-[#1eff2e] transition-transform duration-300 group-hover:translate-x-1" />
               </a>
             </div>

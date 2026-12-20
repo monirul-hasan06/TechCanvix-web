@@ -9,19 +9,18 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://techcanvix.com";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "TechCanvix | Software Development & Digital Growth",
+    default: "TechCanvix | Affordable Websites for Students and Small Businesses",
     template: "%s | TechCanvix",
   },
   description:
-    "TechCanvix builds scalable web, mobile, desktop, and game software for startups and enterprises. Get application modernization, rapid MVP development, and digital growth support.",
+    "TechCanvix builds affordable websites, landing pages, shops, booking sites, and simple web apps for students, small businesses, and startups in Dhaka and beyond.",
   keywords: [
-    "software development company",
-    "web development",
-    "application modernization",
-    "rapid MVP development",
-    "game development",
-    "technical SEO",
-    "Dhaka software company",
+    "affordable website Bangladesh",
+    "student portfolio website",
+    "small business website",
+    "landing page",
+    "ecommerce website",
+    "Dhaka web design",
   ],
   applicationName: "TechCanvix",
   authors: [{ name: "TechCanvix" }],
@@ -32,8 +31,8 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
   icons: { icon: [{ url: "/favicon.svg", type: "image/svg+xml" }], shortcut: ["/favicon.svg"], apple: ["/favicon.svg"] },
   openGraph: {
-    title: "TechCanvix | Software Development & Digital Growth",
-    description: "Scalable web, mobile, desktop, and game software for startups and enterprises. Learn, create, and upgrade with TechCanvix.",
+    title: "TechCanvix | Affordable Websites for Students and Small Businesses",
+    description: "Starting prices for websites, shops, booking pages, and simple web apps. Select a service and email TechCanvix.",
     url: "/",
     siteName: "TechCanvix",
     locale: "en_US",
@@ -42,8 +41,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "TechCanvix | Software Development & Digital Growth",
-    description: "Scalable software, application modernization, MVP development, games, and digital growth for ambitious teams.",
+    title: "TechCanvix | Affordable Websites for Students and Small Businesses",
+    description: "Starting prices for websites, shops, booking pages, and simple web apps. Select a service and email TechCanvix.",
     images: ["/techcanvix-banner.jpg"],
   },
 };

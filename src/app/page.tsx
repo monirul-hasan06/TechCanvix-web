@@ -1,5 +1,5 @@
 import HeroSection from "@/components/HeroSection";
-import ServicesSection from "@/components/ServicesSection";
+import PricingSection from "@/components/PricingSection";
 import SolutionsSection from "@/components/SolutionsSection";
 import ArchitectureSection from "@/components/ArchitectureSection";
 import AboutSection from "@/components/AboutSection";
@@ -16,19 +16,19 @@ export default function HomePage() {
     url: siteUrl,
     logo: `${siteUrl}/icon.svg`,
     image: `${siteUrl}/techcanvix-banner.jpg`,
-    description: "Software engineering, application modernization, web and game development, and digital growth services for startups and enterprises.",
+    description: "Affordable websites, shops, booking pages, and simple web apps for students, small businesses, and startups.",
     email: OFFICIAL_EMAIL,
     address: { "@type": "PostalAddress", addressLocality: "Dhaka", addressCountry: "BD" },
     areaServed: "Worldwide",
     sameAs: ["https://web.facebook.com/techcanvix"],
-    knowsAbout: ["Web Development", "Application Modernization", "MVP Development", "Game Development", "Technical SEO"],
+    knowsAbout: ["Websites", "Landing Pages", "E-commerce", "Booking Systems", "Web Apps"],
   };
 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }} />
       <HeroSection />
-      <ServicesSection />
+      <PricingSection />
       <SolutionsSection />
       <ArchitectureSection />
       <AboutSection />

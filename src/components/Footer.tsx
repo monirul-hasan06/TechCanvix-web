@@ -20,9 +20,9 @@ export default function Footer() {
               </span>
             </a>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-              Accelerating startups and enterprises with rapid No-Code MVPs,
-              Application Modernization, scalable custom software, and B2B
-              demand generation engines.
+              Entry-level websites and simple web apps for students, small
+              businesses, and startups. Select a service and email us — we
+              contact you back.
             </p>
             <div className="mt-5 flex flex-wrap items-center gap-3">
               <a
@@ -60,7 +60,7 @@ export default function Footer() {
             <ul className="mt-4 space-y-2.5 text-sm text-slate-600 dark:text-slate-400">
               <li>
                 <a
-                  href="/services"
+                  href="/#services"
                   className="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors"
                 >
                   Services
@@ -71,7 +71,7 @@ export default function Footer() {
                   href="/#solutions"
                   className="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors"
                 >
-                  Startup & Enterprise Tracks
+                  Students, shops, and startups
                 </a>
               </li>
               <li>
@@ -79,7 +79,7 @@ export default function Footer() {
                   href="/#architecture"
                   className="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors"
                 >
-                  Engineering Process
+                  How a request works
                 </a>
               </li>
               <li>
@@ -92,10 +92,10 @@ export default function Footer() {
               </li>
               <li>
                 <a
-                  href="/#consultation"
+                  href="/#services"
                   className="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors"
                 >
-                  Book a Consultation
+                  Services & pricing
                 </a>
               </li>
             </ul>
@@ -121,8 +121,8 @@ export default function Footer() {
                 <span>Mirpur, Dhaka, Bangladesh (Global Delivery)</span>
               </p>
               <p className="text-xs text-slate-500 pt-1">
-                Have a project in mind? Submit the consultation form above or
-                email us directly — notifications go straight to our inbox.
+                Have a project in mind? Select your services and email us. We
+                read the message and contact you.
               </p>
             </div>
           </div>

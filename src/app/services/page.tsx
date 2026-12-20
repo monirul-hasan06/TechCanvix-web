@@ -1,19 +1,19 @@
 import type { Metadata } from "next";
-import { ArrowUpRight } from "lucide-react";
 import ServiceCard from "@/components/ServiceCard";
-import { consultationHref, getAllServices } from "@/data/services";
+import PricingSection from "@/components/PricingSection";
+import { getAllServices } from "@/data/services";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://techcanvix.com";
 
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "Application modernization, rapid MVP development, web and mobile software, custom systems, games, e-commerce, and B2B demand generation from TechCanvix.",
+    "Starting prices for websites, shops, booking pages, dashboards, and simple web apps. Select one or more and email TechCanvix.",
   alternates: { canonical: "/services" },
   openGraph: {
     title: "Services | TechCanvix",
     description:
-      "Six capabilities for startups and enterprises: modernization, MVPs, product development, custom software, games and commerce, and demand generation.",
+      "Entry-level starting prices. Select any service or several and email TechCanvix.",
     url: "/services",
     images: [{ url: "/techcanvix-banner.jpg", alt: "TechCanvix software development services" }],
   },
@@ -47,36 +47,29 @@ export default function ServicesPage() {
             Services
           </div>
           <h1 className="mt-4 text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-4xl lg:text-5xl">
-            Capabilities for{" "}
+            Services you can{" "}
             <span className="bg-gradient-to-r from-[#16db2b] via-[#05c46b] to-[#00938a] bg-clip-text text-transparent">
-              the full build
+              select and send
             </span>
           </h1>
           <p className="mt-4 text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed">
-            Six ways TechCanvix helps startups and enterprises ship software,
-            modernize what they already run, and turn attention into pipeline.
-            Open a capability to see what the engagement includes.
+            Pick any starting offer, or more than one. Send the list by Gmail
+            and we will contact you about what is included.
           </p>
         </div>
 
-        <div className="mt-16 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
-          {services.map((service) => (
-            <ServiceCard key={service.id} service={service} />
-          ))}
-        </div>
+        <PricingSection />
 
-        <div className="mt-16 flex flex-col items-center gap-4 text-center">
-          <p className="max-w-xl text-sm text-slate-600 dark:text-slate-400">
-            Not sure which capability fits? Start with a consultation and we
-            will map the work to the system you have.
+        <div className="mt-20">
+          <h2 className="text-2xl font-bold text-slate-900 dark:text-white">Larger engineering work</h2>
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+            These are separate from the starting-price list. Open one if you need modernization, an MVP, or a custom system, then email us the same way.
           </p>
-          <a
-            href={consultationHref()}
-            className="group inline-flex items-center gap-2 rounded-full border border-cyan-500/40 bg-cyan-500/10 px-5 py-2.5 text-sm font-semibold text-cyan-700 dark:text-cyan-300 transition-all duration-300 hover:border-cyan-500 hover:bg-cyan-500 hover:text-white dark:hover:bg-cyan-500/20 dark:hover:text-white"
-          >
-            Book a consultation
-            <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-          </a>
+          <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+            {services.map((service) => (
+              <ServiceCard key={service.id} service={service} />
+            ))}
+          </div>
         </div>
       </div>
     </div>
