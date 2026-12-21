@@ -37,6 +37,7 @@ export default function PricingSection() {
   const [phone, setPhone] = useState("");
   const [message, setMessage] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   const catalog = allPriceItems();
@@ -105,7 +106,14 @@ export default function PricingSection() {
       message,
     };
 
-    setSubmitted(true);
+    setIsSubmitting(true);
+    let failed = false;
+    const reveal = window.setTimeout(() => {
+      if (failed) return;
+      setIsSubmitting(false);
+      setSubmitted(true);
+    }, 900);
+
     void fetch(`https://formsubmit.co/ajax/${OFFICIAL_EMAIL}`, {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
@@ -115,6 +123,9 @@ export default function PricingSection() {
         const result = await response.json().catch(() => null);
         const providerMessage = typeof result?.message === "string" ? result.message : "";
         if (!response.ok || result?.success === false || result?.success === "false") {
+          failed = true;
+          window.clearTimeout(reveal);
+          setIsSubmitting(false);
           setSubmitted(false);
           setErrorMsg(
             /activat/i.test(providerMessage)
@@ -124,6 +135,9 @@ export default function PricingSection() {
         }
       })
       .catch(() => {
+        failed = true;
+        window.clearTimeout(reveal);
+        setIsSubmitting(false);
         setSubmitted(false);
         setErrorMsg(
           "The form could not send your inquiry automatically. Please use Send via Email App so the same details reach our inbox."
@@ -223,17 +237,32 @@ export default function PricingSection() {
           onSubmit={handleSubmit}
           className="mt-16 scroll-mt-28 rounded-3xl border border-slate-200 bg-white/95 p-6 shadow-[0_0_40px_rgba(5,214,108,0.08)] backdrop-blur-xl dark:border-emerald-950/90 dark:bg-[#06130d]/80 sm:p-8"
         >
-          {submitted ? (
-            <div className="py-2 sm:py-4">
-              <div className="flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-[#16db2b] via-[#05c46b] to-[#00938a] text-slate-950 shadow-[0_0_32px_rgba(30,255,46,0.35)]">
-                <Check className="h-7 w-7" strokeWidth={2.75} />
+          {isSubmitting ? (
+            <div className="flex flex-col items-center py-12 text-center">
+              <div className="relative h-14 w-14">
+                <span className="absolute inset-0 rounded-full border-2 border-emerald-500/20" />
+                <span className="absolute inset-0 animate-spin rounded-full border-2 border-transparent border-t-[#16db2b]" />
+                <span className="absolute inset-[7px] animate-pulse rounded-full bg-emerald-400/25" />
               </div>
+              <p className="mt-5 text-lg font-semibold tracking-tight text-slate-900 dark:text-white">Sending your request</p>
+              <p className="mt-1 text-sm text-slate-500">This only takes a moment.</p>
+            </div>
+          ) : submitted ? (
+            <div className="py-2 sm:py-4">
+              <div className="relative h-14 w-14">
+                <span className="absolute inset-0 rounded-full bg-[#1eff2e]/40 motion-reduce:hidden animate-success-ring" />
+                <div className="relative flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-[#16db2b] via-[#05c46b] to-[#00938a] text-slate-950 shadow-[0_0_32px_rgba(30,255,46,0.35)] motion-reduce:animate-none animate-success-pop">
+                  <Check className="h-7 w-7" strokeWidth={2.75} />
+                </div>
+              </div>
+              <div className="motion-reduce:animate-none animate-success-rise">
               <h3 className="mt-5 text-2xl font-bold tracking-tight text-slate-900 dark:text-white">Request received</h3>
               <p className="mt-2 max-w-xl text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                 Thanks{name ? `, ${name}` : ""}. Your inquiry is with the TechCanvix team. We will contact you at{" "}
                 <span className="font-semibold text-slate-900 dark:text-white">{email}</span>.
               </p>
-              <div className="mt-6 rounded-2xl border border-emerald-500/30 bg-emerald-500/[0.06] p-5 dark:bg-[#04140c]">
+              </div>
+              <div className="mt-6 rounded-2xl border border-emerald-500/30 bg-emerald-500/[0.06] p-5 motion-reduce:animate-none animate-success-rise-late dark:bg-[#04140c]">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-emerald-700 dark:text-[#4dff69]">Your quote</p>
                 <ul className="mt-3 divide-y divide-emerald-500/15">
                   {selected.map((item) => (
@@ -311,7 +340,7 @@ export default function PricingSection() {
                 <textarea id="quote-message" required rows={4} value={message} onChange={(event) => setMessage(event.target.value)} placeholder="What you need, and when you want it." className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-900 placeholder-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500 dark:border-slate-800 dark:bg-slate-950/80 dark:text-white" />
               </div>
               <div className="flex flex-col gap-3 sm:flex-row">
-                <button type="submit" className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#16db2b] via-[#05c46b] to-[#00938a] px-6 py-3.5 text-sm font-semibold text-slate-950">
+                <button type="submit" disabled={isSubmitting} className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#16db2b] via-[#05c46b] to-[#00938a] px-6 py-3.5 text-sm font-semibold text-slate-950 disabled:opacity-70">
                   Send inquiry
                 </button>
                 <a href={mailtoHref(emailDraft.subject, emailDraft.body)} className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 px-5 py-3.5 text-sm font-semibold text-slate-700 hover:border-emerald-500 dark:border-white/10 dark:text-slate-200">
@@ -325,7 +354,7 @@ export default function PricingSection() {
         </form>
       </div>
 
-      {selected.length > 0 && !submitted && (
+      {selected.length > 0 && !submitted && !isSubmitting && (
         <div className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/90 px-4 py-3 backdrop-blur-xl dark:border-white/10 dark:bg-[#040711]/90">
           <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3">
             <div>
