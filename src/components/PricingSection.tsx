@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import { Check, Loader2, Mail } from "lucide-react";
+import { Check, Mail } from "lucide-react";
 import { OFFICIAL_EMAIL } from "@/data/site";
 import {
   PRICE_CATEGORIES,
@@ -36,7 +36,6 @@ export default function PricingSection() {
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [message, setMessage] = useState("");
-  const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
@@ -85,7 +84,7 @@ export default function PricingSection() {
     document.getElementById("service-request")?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
-  const handleSubmit = async (event: React.FormEvent) => {
+  const handleSubmit = (event: React.FormEvent) => {
     event.preventDefault();
     setErrorMsg(null);
     if (selected.length === 0) {
@@ -93,44 +92,43 @@ export default function PricingSection() {
       return;
     }
 
-    setIsSubmitting(true);
-    try {
-      const response = await fetch(`https://formsubmit.co/ajax/${OFFICIAL_EMAIL}`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          name,
-          email,
-          phone: phone || "Not provided",
-          _replyto: email,
-          _subject: emailDraft.subject,
-          _template: "table",
-          _captcha: "false",
-          "Selected services": selected.map((item) => item.name).join(", "),
-          "Estimated total": estimate,
-          message,
-        }),
-      });
-      const result = await response.json().catch(() => null);
-      const providerMessage = typeof result?.message === "string" ? result.message : "";
-      if (!response.ok || result?.success === false || result?.success === "false") {
-        if (/activat/i.test(providerMessage)) throw new Error("ACTIVATION");
-        throw new Error(providerMessage || "FormSubmit rejected the inquiry.");
-      }
-      setSubmitted(true);
-    } catch (error) {
-      if (error instanceof Error && /activat/i.test(error.message)) {
-        setErrorMsg(
-          `FormSubmit sent a one-time activation link to ${OFFICIAL_EMAIL}. Open that email, click Activate Form, then send this inquiry again.`
-        );
-      } else {
+    const payload = {
+      name,
+      email,
+      phone: phone || "Not provided",
+      _replyto: email,
+      _subject: emailDraft.subject,
+      _template: "table",
+      _captcha: "false",
+      "Selected services": selected.map((item) => item.name).join(", "),
+      "Estimated total": estimate,
+      message,
+    };
+
+    setSubmitted(true);
+    void fetch(`https://formsubmit.co/ajax/${OFFICIAL_EMAIL}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify(payload),
+    })
+      .then(async (response) => {
+        const result = await response.json().catch(() => null);
+        const providerMessage = typeof result?.message === "string" ? result.message : "";
+        if (!response.ok || result?.success === false || result?.success === "false") {
+          setSubmitted(false);
+          setErrorMsg(
+            /activat/i.test(providerMessage)
+              ? `FormSubmit sent a one-time activation link to ${OFFICIAL_EMAIL}. Open that email, click Activate Form, then send this inquiry again.`
+              : "The form could not send your inquiry automatically. Please use Send via Email App so the same details reach our inbox."
+          );
+        }
+      })
+      .catch(() => {
+        setSubmitted(false);
         setErrorMsg(
           "The form could not send your inquiry automatically. Please use Send via Email App so the same details reach our inbox."
         );
-      }
-    } finally {
-      setIsSubmitting(false);
-    }
+      });
   };
 
   return (
@@ -283,9 +281,8 @@ export default function PricingSection() {
                 <textarea id="quote-message" required rows={4} value={message} onChange={(event) => setMessage(event.target.value)} placeholder="What you need, and when you want it." className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-900 placeholder-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500 dark:border-slate-800 dark:bg-slate-950/80 dark:text-white" />
               </div>
               <div className="flex flex-col gap-3 sm:flex-row">
-                <button type="submit" disabled={isSubmitting} className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#16db2b] via-[#05c46b] to-[#00938a] px-6 py-3.5 text-sm font-semibold text-slate-950 disabled:opacity-60">
-                  {isSubmitting && <Loader2 className="h-4 w-4 animate-spin" />}
-                  {isSubmitting ? "Sending inquiry..." : "Send inquiry"}
+                <button type="submit" className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#16db2b] via-[#05c46b] to-[#00938a] px-6 py-3.5 text-sm font-semibold text-slate-950">
+                  Send inquiry
                 </button>
                 <a href={mailtoHref(emailDraft.subject, emailDraft.body)} className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 px-5 py-3.5 text-sm font-semibold text-slate-700 hover:border-emerald-500 dark:border-white/10 dark:text-slate-200">
                   <Mail className="h-4 w-4" />
