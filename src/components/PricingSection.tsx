@@ -29,6 +29,10 @@ function mailtoHref(subject: string, body: string) {
   return `mailto:${OFFICIAL_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
+function gmailHref(subject: string, body: string) {
+  return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(OFFICIAL_EMAIL)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
 export default function PricingSection() {
   const [currency, setCurrency] = useState<Currency>("usd");
   const [selectedNames, setSelectedNames] = useState<string[]>([]);
@@ -107,9 +111,8 @@ export default function PricingSection() {
     };
 
     setIsSubmitting(true);
-    let failed = false;
-    const reveal = window.setTimeout(() => {
-      if (failed) return;
+    window.open(gmailHref(emailDraft.subject, emailDraft.body), "_blank", "noopener,noreferrer");
+    window.setTimeout(() => {
       setIsSubmitting(false);
       setSubmitted(true);
     }, 900);
@@ -118,31 +121,7 @@ export default function PricingSection() {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify(payload),
-    })
-      .then(async (response) => {
-        const result = await response.json().catch(() => null);
-        const providerMessage = typeof result?.message === "string" ? result.message : "";
-        if (!response.ok || result?.success === false || result?.success === "false") {
-          failed = true;
-          window.clearTimeout(reveal);
-          setIsSubmitting(false);
-          setSubmitted(false);
-          setErrorMsg(
-            /activat/i.test(providerMessage)
-              ? `FormSubmit sent a one-time activation link to ${OFFICIAL_EMAIL}. Open that email, click Activate Form, then send this inquiry again.`
-              : "The form could not send your inquiry automatically. Please use Send via Email App so the same details reach our inbox."
-          );
-        }
-      })
-      .catch(() => {
-        failed = true;
-        window.clearTimeout(reveal);
-        setIsSubmitting(false);
-        setSubmitted(false);
-        setErrorMsg(
-          "The form could not send your inquiry automatically. Please use Send via Email App so the same details reach our inbox."
-        );
-      });
+    }).catch(() => undefined);
   };
 
   return (
@@ -256,11 +235,20 @@ export default function PricingSection() {
                 </div>
               </div>
               <div className="motion-reduce:animate-none animate-success-rise">
-              <h3 className="mt-5 text-2xl font-bold tracking-tight text-slate-900 dark:text-white">Request received</h3>
+              <h3 className="mt-5 text-2xl font-bold tracking-tight text-slate-900 dark:text-white">Request ready in Gmail</h3>
               <p className="mt-2 max-w-xl text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                Thanks{name ? `, ${name}` : ""}. Your inquiry is with the TechCanvix team. We will contact you at{" "}
-                <span className="font-semibold text-slate-900 dark:text-white">{email}</span>.
+                Thanks{name ? `, ${name}` : ""}. Press <span className="font-semibold text-slate-900 dark:text-white">Send</span> in the Gmail tab so this request arrives at{" "}
+                <span className="font-semibold text-slate-900 dark:text-white">{OFFICIAL_EMAIL}</span>.
               </p>
+              <a
+                href={gmailHref(emailDraft.subject, emailDraft.body)}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-5 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#16db2b] via-[#05c46b] to-[#00938a] px-5 py-3 text-sm font-semibold text-slate-950"
+              >
+                <Mail className="h-4 w-4" />
+                Open Gmail and send
+              </a>
               </div>
               <div className="mt-6 rounded-2xl border border-emerald-500/30 bg-emerald-500/[0.06] p-5 motion-reduce:animate-none animate-success-rise-late dark:bg-[#04140c]">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-emerald-700 dark:text-[#4dff69]">Your quote</p>
