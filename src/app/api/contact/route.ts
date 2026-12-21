@@ -6,9 +6,9 @@ const TARGET_EMAIL = OFFICIAL_EMAIL;
 export async function POST(request: Request) {
   try {
     const body = await request.json();
-    const { name, email, company, service, message } = body;
+    const { name, email, company, phone, service, estimate, message } = body;
 
-    if (!name || !email) {
+    if (typeof name !== "string" || !name.trim() || typeof email !== "string" || !email.trim()) {
       return NextResponse.json(
         { error: "Name and email are required." },
         { status: 400 }
@@ -27,11 +27,14 @@ export async function POST(request: Request) {
         signal: AbortSignal.timeout(10_000),
         body: JSON.stringify({
           _subject: `[Tech Canvix Website] New Consultation Request: ${service || "General Inquiry"}`,
-          Name: name,
-          Email: email,
-          _replyto: email,
+          _replyto: email.trim(),
+          _captcha: "false",
+          Name: name.trim(),
+          Email: email.trim(),
           Company: company || "Not specified",
+          "Phone / WhatsApp": phone || "Not provided",
           "Requested Service": service || "General Inquiry",
+          "Estimated total": estimate || "Not specified",
           "Project Details": message || "No additional details provided.",
           _template: "table",
         }),
@@ -40,16 +43,15 @@ export async function POST(request: Request) {
 
     const result = await response.json().catch(() => null);
 
-    if (
-      !response.ok ||
-      (result && (result.success === false || result.success === "false"))
-    ) {
+    if (!response.ok || (result?.success !== true && result?.success !== "true")) {
       console.error("FormSubmit rejected contact notification:", response.status, result);
       return NextResponse.json(
         {
           success: false,
-          notifiedEmail: TARGET_EMAIL,
-          error: "The email provider rejected the notification.",
+          error:
+            typeof result?.message === "string"
+              ? result.message
+              : "The email provider rejected the notification.",
         },
         { status: 502 }
       );
@@ -57,15 +59,12 @@ export async function POST(request: Request) {
 
     return NextResponse.json({
       success: true,
-      notifiedEmail: TARGET_EMAIL,
-      formSubmitResult: result,
     });
   } catch (error) {
     console.error("Contact notification error:", error);
     return NextResponse.json(
       {
         success: false,
-        notifiedEmail: TARGET_EMAIL,
         error: "Failed to dispatch automatic email notification.",
       },
       { status: 500 }

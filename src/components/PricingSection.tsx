@@ -5,7 +5,6 @@ import { Check, Loader2, Mail } from "lucide-react";
 import { OFFICIAL_EMAIL } from "@/data/site";
 import {
   PRICE_CATEGORIES,
-  USD_RATE,
   allPriceItems,
   formatMoney,
   type PriceItem,
@@ -31,7 +30,7 @@ function mailtoHref(subject: string, body: string) {
 }
 
 export default function PricingSection() {
-  const [currency, setCurrency] = useState<Currency>("bdt");
+  const [currency, setCurrency] = useState<Currency>("usd");
   const [selectedNames, setSelectedNames] = useState<string[]>([]);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -46,7 +45,9 @@ export default function PricingSection() {
     () => selectedNames.map((itemName) => catalog.find((item) => item.name === itemName)).filter((item): item is PriceItem => Boolean(item)),
     [catalog, selectedNames]
   );
+  const otherCurrency: Currency = currency === "usd" ? "bdt" : "usd";
   const estimate = totalLabel(selected, currency);
+  const estimateAlt = totalLabel(selected, otherCurrency);
 
   const emailDraft = useMemo(() => {
     const subject = `[TechCanvix] Project inquiry — ${estimate || "No services yet"}`;
@@ -54,10 +55,14 @@ export default function PricingSection() {
       "Hello TechCanvix team,",
       "",
       "Selected services:",
-      ...(selected.length ? selected.map((item) => `- ${item.name} (${formatMoney(priceOf(item, currency), currency, item.monthly)})`) : ["- None yet"]),
+      ...(selected.length
+        ? selected.map(
+            (item) =>
+              `- ${item.name} (${formatMoney(priceOf(item, currency), currency, item.monthly)} / ${formatMoney(priceOf(item, otherCurrency), otherCurrency, item.monthly)})`
+          )
+        : ["- None yet"]),
       "",
-      `Estimated total: ${estimate || "n/a"}`,
-      `Rate note: 1 USD = ${USD_RATE} BDT`,
+      `Estimated total: ${estimate || "n/a"}${estimateAlt ? ` (${estimateAlt})` : ""}`,
       "",
       `Name: ${name}`,
       `Email: ${email}`,
@@ -67,7 +72,7 @@ export default function PricingSection() {
       message,
     ].join("\n");
     return { subject, body };
-  }, [currency, email, estimate, message, name, phone, selected]);
+  }, [currency, email, estimate, estimateAlt, message, name, otherCurrency, phone, selected]);
 
   const toggle = (itemName: string) => {
     setSubmitted(false);
@@ -90,38 +95,33 @@ export default function PricingSection() {
 
     setIsSubmitting(true);
     try {
-      const response = await fetch(`https://formsubmit.co/ajax/${OFFICIAL_EMAIL}`, {
+      const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
           name,
           email,
-          phone: phone || "Not provided",
-          _replyto: email,
-          _subject: emailDraft.subject,
-          _template: "table",
-          _captcha: "false",
-          "Selected services": selected.map((item) => item.name).join(", "),
-          "Estimated total": estimate,
+          phone,
+          service: selected.map((item) => item.name).join(", "),
+          estimate,
           message,
         }),
       });
       const result = await response.json().catch(() => null);
-      const providerMessage = typeof result?.message === "string" ? result.message : "";
-      if (!response.ok || result?.success === false || result?.success === "false") {
-        if (/activat/i.test(providerMessage)) {
-          throw new Error("ACTIVATION");
-        }
-        throw new Error(providerMessage || "FormSubmit rejected the inquiry.");
+      const providerMessage = typeof result?.error === "string" ? result.error : "";
+      if (!response.ok || result?.success !== true) {
+        throw new Error(providerMessage || "The inquiry could not be sent.");
       }
       setSubmitted(true);
     } catch (error) {
-      if (error instanceof Error && error.message === "ACTIVATION") {
+      if (error instanceof Error && /activat/i.test(error.message)) {
         setErrorMsg(
           `FormSubmit sent a one-time activation link to ${OFFICIAL_EMAIL}. Open that email, click Activate Form, then send this inquiry again.`
         );
       } else {
-        setErrorMsg("The form could not notify us automatically. Use Send via Email App so the same details reach our inbox.");
+        setErrorMsg(
+          "The form could not send your inquiry automatically. Please use Send via Email App so the same details reach our inbox."
+        );
       }
     } finally {
       setIsSubmitting(false);
@@ -150,7 +150,7 @@ export default function PricingSection() {
           </p>
           <div className="mt-6 flex flex-col items-center gap-2">
             <div className="inline-flex rounded-full border border-slate-200 bg-white/80 p-1 dark:border-white/10 dark:bg-white/[0.03]">
-              {(["bdt", "usd"] as const).map((option) => (
+              {(["usd", "bdt"] as const).map((option) => (
                 <button
                   key={option}
                   type="button"
@@ -166,7 +166,6 @@ export default function PricingSection() {
                 </button>
               ))}
             </div>
-            <p className="text-xs text-slate-500">1 USD = {USD_RATE} BDT</p>
           </div>
         </div>
 
@@ -189,6 +188,9 @@ export default function PricingSection() {
                       <p className="text-[11px] font-semibold uppercase tracking-widest text-emerald-700 dark:text-[#4dff69]">Starting from</p>
                       <p className="mt-2 text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
                         {formatMoney(priceOf(item, currency), currency, item.monthly)}
+                      </p>
+                      <p className="mt-0.5 text-xs font-normal text-slate-400/60 dark:text-slate-500">
+                        {formatMoney(priceOf(item, otherCurrency), otherCurrency, item.monthly)}
                       </p>
                       <h4 className="mt-4 text-base font-bold text-slate-900 dark:text-white">{item.name}</h4>
                       <p className="mt-1.5 flex-1 text-sm leading-relaxed text-slate-600 dark:text-slate-400">{item.detail}</p>
@@ -222,7 +224,7 @@ export default function PricingSection() {
           <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
             {selected.length === 0
               ? "Add one or more services, then send the quote request."
-              : `${selected.length} selected · Estimated total ${estimate}. We email ${OFFICIAL_EMAIL} and then contact you.`}
+              : `${selected.length} selected · Estimated total ${estimate} (${estimateAlt}). We email ${OFFICIAL_EMAIL} and then contact you.`}
           </p>
 
           {selected.length > 0 && (
@@ -295,7 +297,10 @@ export default function PricingSection() {
           <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3">
             <div>
               <p className="text-sm font-semibold text-slate-900 dark:text-white">{selected.length} selected</p>
-              <p className="text-xs text-slate-500 dark:text-slate-400">Estimated total {estimate}</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400">
+                Estimated total {estimate}{" "}
+                <span className="text-[11px] font-normal text-slate-400/60 dark:text-slate-500">({estimateAlt})</span>
+              </p>
             </div>
             <button type="button" onClick={scrollToForm} className="rounded-full bg-emerald-500 px-4 py-2.5 text-sm font-semibold text-slate-950">
               Request Quote
