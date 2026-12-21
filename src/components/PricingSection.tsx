@@ -95,22 +95,27 @@ export default function PricingSection() {
 
     setIsSubmitting(true);
     try {
-      const response = await fetch("/api/contact", {
+      const response = await fetch(`https://formsubmit.co/ajax/${OFFICIAL_EMAIL}`, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
           name,
           email,
-          phone,
-          service: selected.map((item) => item.name).join(", "),
-          estimate,
+          phone: phone || "Not provided",
+          _replyto: email,
+          _subject: emailDraft.subject,
+          _template: "table",
+          _captcha: "false",
+          "Selected services": selected.map((item) => item.name).join(", "),
+          "Estimated total": estimate,
           message,
         }),
       });
       const result = await response.json().catch(() => null);
-      const providerMessage = typeof result?.error === "string" ? result.error : "";
-      if (!response.ok || result?.success !== true) {
-        throw new Error(providerMessage || "The inquiry could not be sent.");
+      const providerMessage = typeof result?.message === "string" ? result.message : "";
+      if (!response.ok || result?.success === false || result?.success === "false") {
+        if (/activat/i.test(providerMessage)) throw new Error("ACTIVATION");
+        throw new Error(providerMessage || "FormSubmit rejected the inquiry.");
       }
       setSubmitted(true);
     } catch (error) {

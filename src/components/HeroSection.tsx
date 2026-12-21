@@ -5,33 +5,33 @@ import {
   ArrowRight,
   ChevronRight,
   Code2,
-  Gamepad2,
-  Lightbulb,
-  Rocket,
+  LayoutGrid,
+  MonitorSmartphone,
+  Puzzle,
   Mail,
 } from "lucide-react";
 import { OFFICIAL_EMAIL } from "@/data/site";
 
 const BANNER_PILLARS = [
   {
-    title: "WEB DEVELOPMENT",
-    subtitle: "Modern & Responsive Web Solutions",
+    title: "WEBSITES",
+    subtitle: "Landing pages and portfolios",
     icon: Code2,
   },
   {
-    title: "GAME DEVELOPMENT",
-    subtitle: "Fun, Engaging & Interactive Games",
-    icon: Gamepad2,
+    title: "SHOPS & BOOKING",
+    subtitle: "Menus, carts, appointments",
+    icon: LayoutGrid,
   },
   {
-    title: "CREATIVE PROJECTS",
-    subtitle: "Ideas that Inspire, Solutions that Work",
-    icon: Lightbulb,
+    title: "WEB APPS",
+    subtitle: "Dashboards and tools",
+    icon: MonitorSmartphone,
   },
   {
-    title: "INNOVATIVE SOLUTIONS",
-    subtitle: "Turning Ideas into Real Impact",
-    icon: Rocket,
+    title: "ADD-ONS",
+    subtitle: "SEO, chat, and care",
+    icon: Puzzle,
   },
 ];
 
@@ -156,7 +156,7 @@ export default function HeroSection() {
                 <span className="font-bold text-emerald-600 dark:text-[#1eff2e]">
                   TechCanvix
                 </span>{" "}
-                Team. We try to build creative tech projects.
+                Team. Affordable sites for students, shops, and small businesses.
               </p>
             </div>
 
@@ -216,7 +216,7 @@ export default function HeroSection() {
               {/* Official Uploaded TechCanvix Banner Image */}
               <img
                 src="/techcanvix-banner.jpg"
-                alt="TechCanvix — Learn, Create, Upgrade | Web Development, Game Development, Creative Projects, Innovative Solutions"
+                alt="TechCanvix banner — websites, shops and booking, web apps, and add-ons"
                 className="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-[1.02]"
               />
 
@@ -227,7 +227,7 @@ export default function HeroSection() {
                   OFFICIAL TECHCANVIX SHOWCASE
                 </span>
                 <span className="font-mono text-emerald-400/90">
-                  SOMETHING EXCITING IS COMING SOON!
+                  LEARN · CREATE · UPGRADE
                 </span>
               </div>
             </div>

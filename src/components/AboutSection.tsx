@@ -9,9 +9,9 @@ import {
   CheckCircle2,
   Sparkles,
   Code2,
-  Gamepad2,
-  Lightbulb,
-  Rocket,
+  LayoutGrid,
+  MonitorSmartphone,
+  Puzzle,
 } from "lucide-react";
 import TechCanvixLogo from "./TechCanvixLogo";
 import { OFFICIAL_EMAIL } from "@/data/site";
@@ -35,7 +35,7 @@ export default function AboutSection() {
             <div className="lg:col-span-7">
               <img
                 src="/techcanvix-banner.jpg"
-                alt="TechCanvix Official Banner — Learn, Create, Upgrade"
+                alt="TechCanvix banner — websites, shops and booking, web apps, and add-ons"
                 className="w-full h-full object-cover"
               />
             </div>
@@ -52,38 +52,37 @@ export default function AboutSection() {
                   Team.
                 </h3>
                 <p className="mt-2 text-sm sm:text-base text-slate-300 leading-relaxed">
-                  We try to build creative tech projects — combining modern web
-                  engineering, interactive game development, and innovative
-                  software solutions that turn ambitious ideas into real impact.
+                  Affordable websites, shops, booking pages, and simple web apps
+                  for students, small businesses, and startups.
                 </p>
 
                 <div className="mt-6 grid grid-cols-2 gap-3 text-xs">
                   <div className="rounded-xl border border-emerald-500/25 bg-emerald-950/30 p-3">
                     <Code2 className="h-4 w-4 text-[#1eff2e] mb-1" />
-                    <p className="font-bold text-white">Web Development</p>
+                    <p className="font-bold text-white">Websites</p>
                     <p className="text-slate-400 text-[11px]">
-                      Modern & Responsive
+                      Landing pages and portfolios
                     </p>
                   </div>
                   <div className="rounded-xl border border-emerald-500/25 bg-emerald-950/30 p-3">
-                    <Gamepad2 className="h-4 w-4 text-[#1eff2e] mb-1" />
-                    <p className="font-bold text-white">Game Development</p>
+                    <LayoutGrid className="h-4 w-4 text-[#1eff2e] mb-1" />
+                    <p className="font-bold text-white">Shops & booking</p>
                     <p className="text-slate-400 text-[11px]">
-                      Fun & Interactive
+                      Menus, carts, appointments
                     </p>
                   </div>
                   <div className="rounded-xl border border-emerald-500/25 bg-emerald-950/30 p-3">
-                    <Lightbulb className="h-4 w-4 text-[#1eff2e] mb-1" />
-                    <p className="font-bold text-white">Creative Projects</p>
+                    <MonitorSmartphone className="h-4 w-4 text-[#1eff2e] mb-1" />
+                    <p className="font-bold text-white">Web apps</p>
                     <p className="text-slate-400 text-[11px]">
-                      Ideas that Inspire
+                      Dashboards and tools
                     </p>
                   </div>
                   <div className="rounded-xl border border-emerald-500/25 bg-emerald-950/30 p-3">
-                    <Rocket className="h-4 w-4 text-[#1eff2e] mb-1" />
-                    <p className="font-bold text-white">Innovative Solutions</p>
+                    <Puzzle className="h-4 w-4 text-[#1eff2e] mb-1" />
+                    <p className="font-bold text-white">Add-ons</p>
                     <p className="text-slate-400 text-[11px]">
-                      Real-World Impact
+                      SEO, chat, and care
                     </p>
                   </div>
                 </div>

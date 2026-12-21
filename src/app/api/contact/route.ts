@@ -15,7 +15,7 @@ export async function POST(request: Request) {
       );
     }
 
-    // Forward notification directly to the official inbox via FormSubmit AJAX API
+    const origin = request.headers.get("origin") || "https://tech-canvix-web.vercel.app";
     const response = await fetch(
       `https://formsubmit.co/ajax/${TARGET_EMAIL}`,
       {
@@ -23,8 +23,11 @@ export async function POST(request: Request) {
         headers: {
           "Content-Type": "application/json",
           Accept: "application/json",
+          Origin: origin,
+          Referer: `${origin}/`,
+          "User-Agent": request.headers.get("user-agent") || "Mozilla/5.0",
         },
-        signal: AbortSignal.timeout(10_000),
+        signal: AbortSignal.timeout(60_000),
         body: JSON.stringify({
           _subject: `[Tech Canvix Website] New Consultation Request: ${service || "General Inquiry"}`,
           _replyto: email.trim(),
