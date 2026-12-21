@@ -223,6 +223,44 @@ export default function PricingSection() {
           onSubmit={handleSubmit}
           className="mt-16 scroll-mt-28 rounded-3xl border border-slate-200 bg-white/95 p-6 shadow-[0_0_40px_rgba(5,214,108,0.08)] backdrop-blur-xl dark:border-emerald-950/90 dark:bg-[#06130d]/80 sm:p-8"
         >
+          {submitted ? (
+            <div className="py-2 sm:py-4">
+              <div className="flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-[#16db2b] via-[#05c46b] to-[#00938a] text-slate-950 shadow-[0_0_32px_rgba(30,255,46,0.35)]">
+                <Check className="h-7 w-7" strokeWidth={2.75} />
+              </div>
+              <h3 className="mt-5 text-2xl font-bold tracking-tight text-slate-900 dark:text-white">Request received</h3>
+              <p className="mt-2 max-w-xl text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                Thanks{name ? `, ${name}` : ""}. Your inquiry is with the TechCanvix team. We will contact you at{" "}
+                <span className="font-semibold text-slate-900 dark:text-white">{email}</span>.
+              </p>
+              <div className="mt-6 rounded-2xl border border-emerald-500/30 bg-emerald-500/[0.06] p-5 dark:bg-[#04140c]">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-emerald-700 dark:text-[#4dff69]">Your quote</p>
+                <ul className="mt-3 divide-y divide-emerald-500/15">
+                  {selected.map((item) => (
+                    <li key={item.name} className="flex items-center justify-between gap-4 py-2.5 text-sm">
+                      <span className="text-slate-800 dark:text-slate-100">{item.name}</span>
+                      <span className="shrink-0 text-right">
+                        <span className="block font-semibold text-slate-900 dark:text-white">
+                          {formatMoney(priceOf(item, currency), currency, item.monthly)}
+                        </span>
+                        <span className="text-[11px] font-normal text-slate-400/70 dark:text-slate-500">
+                          {formatMoney(priceOf(item, otherCurrency), otherCurrency, item.monthly)}
+                        </span>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-1 flex items-center justify-between gap-4 border-t border-emerald-500/20 pt-4">
+                  <span className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">Estimated total</span>
+                  <span className="text-right">
+                    <span className="block text-2xl font-bold tracking-tight text-slate-900 dark:text-white">{estimate}</span>
+                    <span className="text-xs font-normal text-slate-400/70 dark:text-slate-500">{estimateAlt}</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+          ) : (
+            <>
           <h3 className="text-xl font-bold text-slate-900 dark:text-white">Project inquiry</h3>
           <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
             {selected.length === 0
@@ -248,14 +286,6 @@ export default function PricingSection() {
             </ul>
           )}
 
-          {submitted ? (
-            <div className="mt-6 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-5">
-              <p className="text-base font-semibold text-slate-900 dark:text-white">Inquiry sent.</p>
-              <p className="mt-1 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                We received your request at {OFFICIAL_EMAIL} for {estimate}. We will contact you at {email}.
-              </p>
-            </div>
-          ) : (
             <div className="mt-6 space-y-4">
               {errorMsg && (
                 <p role="alert" className="rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-700 dark:text-amber-300">
@@ -290,11 +320,12 @@ export default function PricingSection() {
                 </a>
               </div>
             </div>
+            </>
           )}
         </form>
       </div>
 
-      {selected.length > 0 && (
+      {selected.length > 0 && !submitted && (
         <div className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/90 px-4 py-3 backdrop-blur-xl dark:border-white/10 dark:bg-[#040711]/90">
           <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3">
             <div>
